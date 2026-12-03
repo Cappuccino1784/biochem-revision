@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biochem II Metro Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a transit-map study guide. Pathways are coloured lines, facts are stations, tabs are the interchange. */
+:root{
+  --paper:#f2f5f8; --panel:#ffffff; --ink:#0f2138; --muted:#566a80; --rule:#d3dbe4; --accent:#e5432b; --accent-ink:#ffffff;
+  --ok:#1b8f5a; --warn:#b97800; --bad:#cf3a34; --soft:#e8eef5;
+  --l-gly:#1d6fd6; --l-tca:#d6403a; --l-box:#e8831a; --l-fas:#1f9d63; --l-chol:#7a4bd1; --l-ket:#b89400; --l-ppp:#5f7289; --l-glyc:#0f9d9d;
+  --font-display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --font-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0d1724; --panel:#152235; --ink:#e7eef7; --muted:#9db0c5; --rule:#2a3b52; --accent:#ff6a4d; --accent-ink:#1a0b07;
+    --ok:#46c58a; --warn:#e3a52c; --bad:#ff7a73; --soft:#1c2c42;
+    --l-gly:#5aa2ff; --l-tca:#ff6f69; --l-box:#ffa24d; --l-fas:#46c58a; --l-chol:#a583ff; --l-ket:#e6c43a; --l-ppp:#8da2b9; --l-glyc:#3fd0d0;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0d1724; --panel:#152235; --ink:#e7eef7; --muted:#9db0c5; --rule:#2a3b52; --accent:#ff6a4d; --accent-ink:#1a0b07;
+  --ok:#46c58a; --warn:#e3a52c; --bad:#ff7a73; --soft:#1c2c42;
+  --l-gly:#5aa2ff; --l-tca:#ff6f69; --l-box:#ffa24d; --l-fas:#46c58a; --l-chol:#a583ff; --l-ket:#e6c43a; --l-ppp:#8da2b9; --l-glyc:#3fd0d0;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;line-height:1.15;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+header.top{padding:26px 0 6px}
+.brand{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand h1{font-size:clamp(30px,5.4vw,52px);font-weight:800;letter-spacing:-.02em}
+.brand h1 span{color:var(--accent)}
+.brand p{margin:6px 0 0;color:var(--muted);max-width:60ch}
+.theme{border:1px solid var(--rule);background:var(--panel);border-radius:999px;padding:6px 14px;font-size:14px}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:2px solid var(--ink);margin-top:14px}
+nav.tabs .row{display:flex;gap:4px;overflow-x:auto;padding:8px 0;scrollbar-width:thin}
+nav.tabs a{flex:0 0 auto;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:999px;border:2px solid transparent;font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+nav.tabs a i{width:11px;height:11px;border-radius:50%;background:var(--c,var(--accent));display:inline-block}
+nav.tabs a[aria-current="page"]{border-color:var(--ink);background:var(--panel)}
+nav.tabs a:hover{background:var(--soft)}
+main{padding:24px 0 70px}
+.view{display:none}
+.view.on{display:block}
+.lead{color:var(--muted);max-width:70ch;margin:6px 0 18px}
+h2.title{font-size:clamp(24px,3.6vw,34px);font-weight:700}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:18px}
+.grid{display:grid;gap:14px}
+.btn{border:2px solid var(--ink);background:var(--panel);border-radius:10px;padding:8px 14px;font-weight:600;font-size:15px}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:1.5px solid var(--rule);background:var(--panel);border-radius:999px;padding:5px 13px;font-size:14px;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mono{font-family:var(--font-mono)}
+.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:6px;background:var(--soft);color:var(--ink)}
+
+/* map */
+.map-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.map-grid{grid-template-columns:1fr}}
+.mapbox{padding:8px;overflow-x:auto}
+svg.metro{width:100%;min-width:600px;height:auto;display:block}
+svg.metro text{font-family:var(--font-body);fill:var(--ink)}
+.metro .stn{cursor:pointer}
+.metro .stn circle,.metro .stn rect{fill:var(--panel);stroke:var(--ink);stroke-width:3.5}
+.metro .stn:hover circle,.metro .stn:hover rect,.metro .stn:focus circle,.metro .stn:focus rect,.metro .stn.sel circle,.metro .stn.sel rect{fill:var(--accent);stroke:var(--ink)}
+.metro .stn text{font-size:14px;font-weight:600;paint-order:stroke;stroke:var(--paper);stroke-width:4px}
+.metro .seg{font-size:11.5px;fill:var(--muted);font-family:var(--font-mono);paint-order:stroke;stroke:var(--paper);stroke-width:3px}
+.metro .ln{fill:none;stroke-width:10;stroke-linecap:round;stroke-linejoin:round;cursor:pointer;transition:opacity .25s}
+.metro .flow{fill:none;stroke:var(--paper);stroke-width:2.5;stroke-dasharray:2 14;stroke-linecap:round;pointer-events:none;opacity:.9}
+.metro .lg.dim .ln,.metro .lg.dim .flow{opacity:.16}
+.metro .lg.dim .flow{display:none}
+.metro .lg.sel .ln{stroke-width:14}
+@media (prefers-reduced-motion:no-preference){.metro .flow{animation:flow 1.2s linear infinite}@keyframes flow{to{stroke-dashoffset:-16}}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 4px 2px;font-size:13px}
+.legend button{border:0;background:none;display:flex;align-items:center;gap:6px;padding:2px 4px;border-radius:6px}
+.legend i{width:22px;height:8px;border-radius:4px;display:inline-block}
+.panel h3{font-size:24px;margin:8px 0 6px}
+.panel dl{margin:12px 0 0;display:grid;gap:10px}
+.panel dt{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.panel dd{margin:2px 0 0}
+.panel .hook{border-left:5px solid var(--accent);padding:6px 12px;background:var(--soft);border-radius:0 8px 8px 0;font-weight:600}
+
+/* key points */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:14px 0 22px}
+.tile{border:2px solid var(--ink);border-radius:12px;padding:12px;background:var(--panel)}
+.tile b{display:block;font-family:var(--font-display);font-size:30px;line-height:1;color:var(--accent)}
+.tile span{font-size:13px;color:var(--muted)}
+details.ch{background:var(--panel);border:1px solid var(--rule);border-radius:12px;margin:10px 0}
+details.ch>summary{cursor:pointer;list-style:none;padding:14px 16px;font-family:var(--font-display);font-weight:700;font-size:20px;display:flex;align-items:center;gap:10px}
+details.ch>summary::-webkit-details-marker{display:none}
+details.ch>summary i{width:14px;height:14px;border-radius:50%;background:var(--c)}
+details.ch>summary::after{content:"+";margin-left:auto;font-size:24px}
+details.ch[open]>summary::after{content:"–"}
+details.ch ul{margin:0;padding:0 18px 16px 36px;display:grid;gap:7px}
+details.ch li b{color:var(--ink)}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+
+/* cards */
+.fc-wrap{max-width:640px}
+.flash{perspective:1200px;margin:14px 0}
+.flash button.face{width:100%;min-height:260px;border:2px solid var(--ink);border-radius:16px;background:var(--panel);padding:26px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:10px;position:relative}
+.flash .face .tag{position:absolute;top:14px;left:16px}
+.flash .face .side{position:absolute;top:16px;right:18px;font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.flash .face .q{font-family:var(--font-display);font-size:24px;font-weight:700}
+.flash .face .a{font-size:19px}
+.flash.back .face{background:var(--ink);color:var(--paper)}
+.flash.back .face .tag{background:var(--paper);color:var(--ink)}
+.flash.back .face .side{color:var(--paper)}
+.bar{height:10px;background:var(--soft);border-radius:999px;overflow:hidden;border:1px solid var(--rule)}
+.bar>i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+
+/* quiz */
+.q-stem{font-family:var(--font-display);font-size:22px;font-weight:700;margin:8px 0 14px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:2px solid var(--rule);background:var(--panel);border-radius:10px;padding:11px 14px;display:flex;gap:10px}
+.opt:hover:not([disabled]){border-color:var(--ink)}
+.opt b{font-family:var(--font-mono);color:var(--muted)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--panel))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--panel))}
+.expl{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--soft);border-left:5px solid var(--accent)}
+
+/* order + match + fill */
+.pool,.placed{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:10px;border:2px dashed var(--rule);border-radius:12px}
+.placed{flex-direction:column;align-items:stretch;border-style:solid;border-color:var(--ink);counter-reset:n}
+.step{border:2px solid var(--ink);background:var(--panel);border-radius:10px;padding:8px 12px;text-align:left;font-size:15px}
+.step:hover{background:var(--soft)}
+.placed .step{display:flex;gap:10px;align-items:baseline}
+.placed .step::before{counter-increment:n;content:counter(n);font-family:var(--font-mono);font-weight:500;color:var(--muted);min-width:1.4em}
+.placed .step.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--panel))}
+.placed .step.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 13%,var(--panel))}
+.msg{min-height:1.6em;font-weight:600;margin:10px 0}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+.match .col{display:grid;gap:8px;align-content:start}
+.mbtn{border:2px solid var(--ink);background:var(--panel);border-radius:10px;padding:9px 12px;text-align:left}
+.mbtn.sel{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.mbtn.done{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--panel));cursor:default}
+.mbtn.bad{animation:shake .3s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.fills{display:grid;gap:12px;counter-reset:f}
+.fill{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:12px 14px}
+.fill p{margin:0 0 8px}
+.fill p::before{counter-increment:f;content:counter(f) ".  ";font-family:var(--font-mono);color:var(--muted)}
+.fill input{font:inherit;border:2px solid var(--ink);border-radius:8px;padding:6px 10px;background:var(--paper);color:var(--ink);min-width:200px}
+.fill.ok input{border-color:var(--ok)} .fill.no input{border-color:var(--bad)}
+.fill .fb{font-size:14px;margin-top:6px}
+
+/* labs */
+.labs{display:grid;gap:16px}
+.lab h3{font-size:22px;margin-bottom:4px}
+.ctl{display:grid;grid-template-columns:130px 1fr 70px;gap:10px;align-items:center;margin:6px 0}
+.ctl output{font-family:var(--font-mono);font-size:14px;text-align:right}
+input[type=range]{accent-color:var(--accent);width:100%}
+.labcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px}
+@media (max-width:820px){.labcols{grid-template-columns:1fr}.ctl{grid-template-columns:100px 1fr 60px}}
+canvas{width:100%;height:auto;display:block;border:1px solid var(--rule);border-radius:10px;background:var(--panel)}
+table.t{border-collapse:collapse;width:100%;font-size:15px}
+table.t td,table.t th{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left}
+table.t td:last-child{font-family:var(--font-mono);text-align:right}
+.big{font-family:var(--font-display);font-size:34px;font-weight:800;color:var(--accent)}
+.numin{font:inherit;border:2px solid var(--ink);border-radius:8px;padding:5px 8px;width:110px;background:var(--paper);color:var(--ink)}
+
+/* mnemonics */
+.hooks{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.hook-card{border:2px solid var(--ink);border-radius:14px;background:var(--panel);padding:16px;border-top:10px solid var(--c)}
+.hook-card h3{font-size:14px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:500}
+.hook-card .m{font-family:var(--font-display);font-size:23px;font-weight:700;margin:6px 0 8px;line-height:1.2}
+.hook-card .m em{font-style:normal;color:var(--accent)}
+.hook-card p{margin:0;font-size:15px}
+footer{border-top:1px solid var(--rule);padding:18px 0 40px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand">
+    <div>
+      <h1>Biochem II <span>Metro Guide</span></h1>
+      <p>One map, every pathway a coloured line. Learn the routes, then test yourself with cards, quizzes, ordering games and simulators. Built from BIT2.002 lectures, the key-points list and the syllabus.</p>
+    </div>
+    <button class="theme" id="themeBtn" type="button">Switch theme</button>
+  </div>
+</div>
+<nav class="tabs" aria-label="Sections"><div class="wrap"><div class="row" id="tabrow"></div></div></nav>
+</header>
+<main class="wrap">
+  <section class="view" id="v-map" aria-labelledby="t-map"></section>
+  <section class="view" id="v-points" aria-labelledby="t-points"></section>
+  <section class="view" id="v-cards" aria-labelledby="t-cards"></section>
+  <section class="view" id="v-quiz" aria-labelledby="t-quiz"></section>
+  <section class="view" id="v-order" aria-labelledby="t-order"></section>
+  <section class="view" id="v-match" aria-labelledby="t-match"></section>
+  <section class="view" id="v-fill" aria-labelledby="t-fill"></section>
+  <section class="view" id="v-labs" aria-labelledby="t-labs"></section>
+  <section class="view" id="v-hooks" aria-labelledby="t-hooks"></section>
+</main>
+<footer><div class="wrap">Conventions: 2.5 ATP per NADH, 1.5 per FADH₂, 10 ATP per acetyl-CoA in the TCA cycle (palmitate = 106 net ATP). Check details against your lecture slides and Lehninger before the exam.</div></footer>
+<script>
+/* ---------- DATA ---------- */
+const TOPICS = {
+  dna:{n:"DNA",c:"--l-gly"}, rna:{n:"RNA",c:"--l-chol"}, prot:{n:"Protein",c:"--l-ket"},
+  enz:{n:"Enzymes",c:"--l-tca"}, vit:{n:"Vitamins",c:"--l-box"}, lip:{n:"Lipids",c:"--l-fas"}, sig:{n:"Signaling",c:"--l-glyc"}
+};
+
+/* Metro map: lines, stations, info */
+const LINES = [
+  {id:"gng", name:"Gluconeogenesis", c:"--l-gly", d:"M380 300 V252 H70 V300", fed:0, fast:1, dash:true},
+  {id:"glyco", name:"Glycolysis", c:"--l-gly", d:"M70 300 H560", fed:1, fast:0},
+  {id:"glycogen", name:"Glycogen", c:"--l-glyc", d:"M200 300 V150", fed:1, fast:1, bi:true},
+  {id:"ppp", name:"Pentose phosphate", c:"--l-ppp", d:"M200 300 V470", fed:1, fast:0},
+  {id:"tca", name:"TCA + oxidative phosphorylation", c:"--l-tca", d:"M560 300 H910", fed:1, fast:1},
+  {id:"betaox", name:"β-Oxidation", c:"--l-box", d:"M300 520 H536 V340 L560 300", fed:0, fast:1},
+  {id:"fasyn", name:"Fatty-acid synthesis", c:"--l-fas", d:"M560 300 L580 330 V470 H700", fed:1, fast:0},
+  {id:"chol", name:"Cholesterol synthesis", c:"--l-chol", d:"M560 300 V190 H900", fed:1, fast:0},
+  {id:"ket", name:"Ketogenesis", c:"--l-ket", d:"M560 300 L592 270 V236 H850", fed:0, fast:1}
+];
+const STATIONS = [
+  {id:"glucose", x:70, y:300, t:"Glucose", dx:0, dy:-24, a:"middle"},
+  {id:"g6p", x:200, y:300, t:"Glucose-6-P", dx:0, dy:26, a:"middle", big:1},
+  {id:"pyr", x:380, y:300, t:"Pyruvate", dx:0, dy:28, a:"middle", big:1},
+  {id:"oaa", x:380, y:252, t:"Oxaloacetate", dx:-14, dy:-14, a:"end"},
+  {id:"glycogen", x:200, y:150, t:"Glycogen", dx:0, dy:-22, a:"middle"},
+  {id:"ppp", x:200, y:470, t:"NADPH + ribose-5-P", dx:0, dy:30, a:"middle"},
+  {id:"acoa", x:560, y:300, t:"Acetyl-CoA", hub:1, dx:-24, dy:-20, a:"end"},
+  {id:"tca", x:740, y:300, t:"TCA cycle", dx:0, dy:34, a:"middle", big:1},
+  {id:"etc", x:910, y:300, t:"ETC → ATP", dx:0, dy:34, a:"middle", big:1},
+  {id:"tag", x:300, y:520, t:"Fat (TAG)", dx:0, dy:30, a:"middle"},
+  {id:"acyl", x:420, y:520, t:"Fatty acyl-CoA", dx:0, dy:30, a:"middle"},
+  {id:"malonyl", x:580, y:400, t:"Malonyl-CoA", dx:16, dy:5, a:"start"},
+  {id:"palm", x:700, y:470, t:"Palmitate", dx:0, dy:30, a:"middle"},
+  {id:"hmg", x:640, y:190, t:"HMG-CoA", dx:0, dy:-22, a:"middle"},
+  {id:"mev", x:760, y:190, t:"Mevalonate", dx:0, dy:-22, a:"middle"},
+  {id:"chol", x:900, y:190, t:"Cholesterol", dx:0, dy:-22, a:"middle", big:1},
+  {id:"ket", x:850, y:236, t:"Ketone bodies", dx:0, dy:30, a:"middle"}
+];
+const SEGS = [
+  {x:135,y:290,t:"hexokinase"},{x:290,y:290,t:"PFK-1 ★"},{x:450,y:320,t:"PDH"},
+  {x:650,y:290,t:"citrate synthase"},{x:826,y:290,t:"NADH, FADH₂"},
+  {x:126,y:244,t:"3 bypasses"},{x:608,y:222,t:"HMG-CoA synthase"},{x:700,y:178,t:"reductase ★"},
+  {x:420,y:508,t:"CPT-I ★"},{x:596,y:440,t:"ACC ★",a:"start"},{x:182,y:410,t:"G6PDH",a:"end"},{x:190,y:230,t:"synthase / phosphorylase",a:"end"}
+];
+const INFO = {
+ glyco:{t:"Glycolysis", loc:"Cytosol", hor:"Fed state", route:"Glucose → G6P → F6P → F1,6BP → 2 G3P → 1,3BPG → 3PG → 2PG → PEP → pyruvate", en:"Hexokinase, PFK-1 (main control point), pyruvate kinase", ctl:"Insulin, AMP and fructose-2,6-bisphosphate speed it up. ATP and citrate slow PFK-1.", co:"NAD⁺ (niacin). 2 ATP invested, 4 made: net 2 ATP + 2 NADH per glucose.", hook:"Invest 2 ATP, harvest 4. Net 2.", exam:"Pyruvate → acetyl-CoA by PDH needs B1 (TPP), B2 (FAD), B3 (NAD⁺), B5 (CoA) and lipoate."},
+ gng:{t:"Gluconeogenesis", loc:"Liver (also kidney): mitochondria and cytosol", hor:"Fasting: glucagon on, insulin off", route:"Pyruvate → oxaloacetate → PEP → … → F6P → G6P → glucose", en:"Pyruvate carboxylase, PEP carboxykinase, fructose-1,6-bisphosphatase, glucose-6-phosphatase", ctl:"Glucagon and cortisol induce it. Acetyl-CoA activates pyruvate carboxylase.", co:"Biotin (B7). Costs 6 ATP/GTP per glucose.", hook:"Not glycolysis in reverse: three irreversible steps are bypassed.", exam:"Odd-chain fatty acids (propionyl-CoA → succinyl-CoA → OAA) can feed it. Even-chain acetyl-CoA cannot."},
+ glycogen:{t:"Glycogen", loc:"Liver and muscle, cytosol", hor:"Both states, opposite directions", route:"Fed: G6P → UDP-glucose → glycogen. Fasting: glycogen → G1P → G6P → (liver) glucose", en:"Glycogen synthase, glycogen phosphorylase", ctl:"Phosphorylase: AMP activates (R state, binds Pi), ATP inhibits (T state). Glucagon/adrenaline → cAMP → PKA → phosphorylase kinase → phosphorylase.", co:"Pyridoxal phosphate (B6) sits in the phosphorylase active site.", hook:"Phosphorylase is the course model of allosteric plus covalent control.", exam:"In the T state binding of Pi is blocked. The phosphorylated form has different allosteric control."},
+ ppp:{t:"Pentose phosphate pathway", loc:"Cytosol", hor:"Fed state (anabolic)", route:"G6P → (oxidative branch) → ribulose-5-P + 2 NADPH → ribose-5-P", en:"Glucose-6-phosphate dehydrogenase (control)", ctl:"NADPH/NADP⁺ ratio; insulin induces it.", co:"Thiamine (B1) is the coenzyme of transketolase in the non-oxidative branch.", hook:"Provides NADPH and ribose.", exam:"NADPH for fatty-acid synthesis comes from the PPP and from malic enzyme."},
+ tca:{t:"TCA cycle and oxidative phosphorylation", loc:"Mitochondrial matrix and inner membrane", hor:"Both states", route:"Acetyl-CoA + OAA → citrate → isocitrate → α-ketoglutarate → succinyl-CoA → succinate → fumarate → malate → OAA", en:"Citrate synthase, isocitrate DH, α-ketoglutarate DH (needs TPP)", ctl:"Slowed by high ATP and NADH, speeded by ADP.", co:"Per acetyl-CoA: 3 NADH + 1 FADH₂ + 1 GTP ≈ 10 ATP.", hook:"Citrate Is Krebs' Starting Substrate For Making Oxaloacetate.", exam:"1 NADH = 2.5 ATP, 1 FADH₂ = 1.5 ATP (course convention)."},
+ betaox:{t:"β-Oxidation", loc:"Mitochondrial matrix (long chains enter by the carnitine shuttle)", hor:"Fasting: glucagon and adrenaline", route:"TAG → fatty acid (hormone-sensitive lipase) → acyl-CoA → carnitine shuttle → cycle: oxidation (FAD), hydration, oxidation (NAD⁺), thiolysis", en:"Acyl-CoA synthetase, CPT-I, acyl-CoA dehydrogenase, enoyl-CoA hydratase, hydroxyacyl-CoA dehydrogenase, thiolase", ctl:"Glucagon/adrenaline → PKA → hormone-sensitive lipase. Malonyl-CoA inhibits CPT-I.", co:"FAD (B2), NAD⁺ (B3), CoA (B5).", hook:"OHOT: Oxidise, Hydrate, Oxidise, Thiolyse.", exam:"Palmitate: 7 cycles, 8 acetyl-CoA, 106 net ATP. A chain of n carbons gives n/2 − 1 cycles."},
+ fasyn:{t:"Fatty-acid synthesis", loc:"Cytosol", hor:"Fed state: insulin and high citrate", route:"Acetyl-CoA → malonyl-CoA (ACC) → FAS cycle: condensation, reduction (NADPH), dehydration, reduction (NADPH)", en:"Acetyl-CoA carboxylase (biotin, ATP), fatty acid synthase (a megasynthase)", ctl:"Citrate activates ACC. Palmitoyl-CoA and AMPK/PKA phosphorylation inhibit it. Insulin dephosphorylates it (active).", co:"Biotin (B7), NADPH, pantothenate (ACP arm).", hook:"CRDR: Condense, Reduce, Dehydrate, Reduce.", exam:"Acetyl-CoA + 7 malonyl-CoA + 14 NADPH → palmitate. Acetyl units leave mitochondria as citrate."},
+ chol:{t:"Cholesterol synthesis", loc:"Cytosol and ER", hor:"Fed state", route:"Acetyl-CoA → HMG-CoA → mevalonate → isoprenoid units → squalene → lanosterol (cyclisation in ER) → cholesterol", en:"HMG-CoA reductase: committed, rate-limiting, hit by statins", ctl:"Sterols switch off SREBP-driven transcription and promote reductase degradation; phosphorylation and hormones also act.", co:"NADPH.", hook:"All Hungry Monkeys Inspect Strange Lizards, Carefully.", exam:"Isoprenoid intermediates also prenylate proteins such as Ras (post-translational modification)."},
+ ket:{t:"Ketogenesis", loc:"Liver mitochondria", hor:"Prolonged fasting", route:"2 acetyl-CoA → acetoacetyl-CoA → HMG-CoA → acetoacetate → β-hydroxybutyrate", en:"HMG-CoA synthase, HMG-CoA lyase", ctl:"High glucagon, low insulin; OAA is used for gluconeogenesis so acetyl-CoA piles up.", co:"No vitamin step to remember.", hook:"The brain cannot burn fatty acids but can burn ketone bodies.", exam:"Made in liver, used by brain, heart and muscle."}
+};
+const SINFO = {
+ glucose:{t:"Glucose", txt:"Enters the cell and is trapped as G6P by hexokinase. Insulin brings GLUT4 to the membrane of muscle and fat."},
+ g6p:{t:"Glucose-6-phosphate: the crossroads", txt:"Three fates: glycolysis, glycogen, or the pentose phosphate pathway. Only liver (and kidney) can remove the phosphate to release free glucose."},
+ pyr:{t:"Pyruvate: the decision point", txt:"PDH makes acetyl-CoA (irreversible). Pyruvate carboxylase makes oxaloacetate (gluconeogenesis, needs biotin). Without O₂ it becomes lactate. Fat cannot be turned back into glucose because PDH is one-way."},
+ oaa:{t:"Oxaloacetate", txt:"Starts gluconeogenesis and condenses with acetyl-CoA to start the TCA cycle. When OAA is drained for glucose, acetyl-CoA goes to ketone bodies."},
+ glycogen:{t:"Glycogen store", txt:"Quick glucose: about a day of fasting in liver. Muscle glycogen is for the muscle only (no glucose-6-phosphatase)."},
+ ppp:{t:"NADPH + ribose-5-P", txt:"NADPH feeds fatty-acid and cholesterol synthesis and antioxidant defence. Ribose-5-P feeds nucleotide synthesis."},
+ acoa:{t:"Acetyl-CoA: the hub", txt:"Sources: PDH, β-oxidation, ketone bodies and amino acids. Fates: TCA cycle, fatty acids (as citrate), cholesterol, ketone bodies. It can never be turned back into glucose."},
+ tca:{t:"TCA cycle", txt:"Burns acetyl units to CO₂ and collects electrons as NADH and FADH₂. Click the red line for the route."},
+ etc:{t:"Electron transport chain", txt:"NADH (2.5 ATP) and FADH₂ (1.5 ATP) drive oxidative phosphorylation. O₂ is the final acceptor."},
+ tag:{t:"Fat (triacylglycerol)", txt:"Adipose TAG is split by hormone-sensitive lipase when glucagon or adrenaline raise cAMP. Insulin shuts lipolysis off."},
+ acyl:{t:"Fatty acyl-CoA", txt:"Made in the cytosol by acyl-CoA synthetase (ATP → AMP + PPi, worth 2 ATP). Enters mitochondria via CPT-I, carnitine, translocase, CPT-II."},
+ malonyl:{t:"Malonyl-CoA", txt:"The 3-carbon building block made by ACC (biotin, ATP, HCO₃⁻). It also inhibits CPT-I, so synthesis and breakdown do not run together."},
+ palm:{t:"Palmitate (C16:0)", txt:"End product of FAS: acetyl-CoA + 7 malonyl-CoA + 14 NADPH. Longer or unsaturated fats are made by elongases and desaturases."},
+ hmg:{t:"HMG-CoA", txt:"Cytosolic HMG-CoA goes to cholesterol. A mitochondrial pool makes ketone bodies. Same molecule, two pathways, two compartments."},
+ mev:{t:"Mevalonate", txt:"Product of the statin target. Isoprenoids made from it also anchor Ras and other proteins to membranes."},
+ chol:{t:"Cholesterol", txt:"Membrane fluidity, bile salts, steroid hormones, vitamin D. Carried in LDL (to tissues) and HDL (back to liver). Excess drives atherosclerosis."},
+ ket:{t:"Ketone bodies", txt:"Acetoacetate and β-hydroxybutyrate are water-soluble fuel for the brain after days of fasting."}
+};
+
+/* Key points */
+const POINTS = [
+ {n:"DNA metabolism", c:"--l-gly", items:[
+  "<b>Genetic material:</b> Avery–MacLeod–McCarty (1944, DNase destroys the transforming principle) and Hershey–Chase (1952: ³²P DNA enters, ³⁵S protein stays outside).",
+  "<b>DNA vs RNA:</b> only two chemical differences: 2′-OH (RNA) and T vs U. No 2′-OH makes DNA stable. Thymine makes a deaminated C (= U) detectable.",
+  "<b>Replication is semiconservative</b> (Meselson–Stahl) and starts at a fixed origin (oriC) with two forks (Cairns).",
+  "<b>Polymerase rules:</b> needs template, primer with a 3′-OH, dNTPs, Mg²⁺; grows 5′→3′. So one strand is lagging: Okazaki fragments (1,000–2,000 nt bacteria; 150–200 nt eukaryotes).",
+  "<b>Fork order:</b> helicase → primase (RNA primer) → Pol III → Pol I removes primer → ligase seals nick.",
+  "<b>Fidelity 10⁻⁹–10⁻¹⁰</b> = base selection (10⁻⁴–10⁻⁵) × proofreading 3′→5′ exo (10⁻²–10⁻³) × mismatch repair (10⁻²–10⁻³).",
+  "<b>Origins:</b> E. coli 4.6×10⁶ bp, forks 1,000 nt/s → ~38 min from one origin. Human fork 50 nt/s → many origins needed.",
+  "<b>Telomerase:</b> RNA-containing reverse transcriptase that extends the 3′ end; solves the end-replication problem.",
+  "<b>Four core repair systems:</b> NER (helix distortion; 12–13 nt cut in E. coli, 27–29 nt in humans), HR/NHEJ (double-strand breaks), BER (glycosylase per base), MMR (mismatch + strand mark: unmethylated GATC, MutS/MutL/MutH). Plus direct reversal (photolyase, MGMT) and SOS translesion synthesis (RecA, LexA, Pol IV/V).",
+  "<b>Repair and cancer:</b> NER → xeroderma pigmentosum; MMR → HNPCC; BRCA1/2 (recombination repair) → breast/ovarian cancer. Ames test: his⁻ Salmonella, revertants, liver extract for pro-mutagens.",
+  "<b>Recombination:</b> homologous (RecBCD, RecA, Holliday junction), site-specific (λ integration, Hin, short sites + recombinase), transposition (transposase). V(D)J joining (RAG1/RAG2) makes antibody diversity."]},
+ {n:"RNA metabolism", c:"--l-chol", items:[
+  "<b>Transcription vs replication:</b> selected segments, one strand, no primer, NTPs, no proofreading exonuclease (10⁻⁴–10⁻⁵), many short-lived copies.",
+  "<b>Promoters:</b> σ⁷⁰ reads −35 (TTGACA) and −10 (TATAAT) ~17 bp apart. Pol II: TATA box (~−30) and Inr (+1) plus general factors.",
+  "<b>Termination (E. coli):</b> ρ-independent = hairpin then a run of U; ρ-dependent = ATP-driven helicase ρ at a rut site.",
+  "<b>Three polymerases:</b> Pol I rRNA; Pol II mRNA; Pol III tRNA/5S. α-Amanitin: Pol II most sensitive, Pol III at high dose, Pol I resistant. Rifampicin: bacterial RNAP. Actinomycin D: intercalates DNA.",
+  "<b>mRNA processing (Pol II):</b> 5′ cap (7-methylguanosine, 5′–5′ triphosphate) → cleavage at AAUAAA → poly(A) tail (80–250 A) → export. Splicing removes introns.",
+  "<b>Splicing = two transesterifications:</b> group I uses a free G 3′-OH; group II and spliceosomal introns use the 2′-OH of a branch A (lariat). No ATP for the chemistry; the spliceosome (U1, U2, U4, U5, U6) uses ATP for assembly.",
+  "<b>Ribozymes:</b> Cech 1982 self-splicing intron; L-19 IVS is a true enzyme (10¹⁰ acceleration, Michaelis–Menten, inhibited). Supports the RNA world.",
+  "<b>Four polymerases:</b> DNA pol (proofreads), RNA pol, reverse transcriptase (HIV, ~1/20,000, no proofreading), RNA replicase (RNA viruses). A host-absent target like RNA replicase gives selective drugs.",
+  "<b>mRNA half-life:</b> vertebrate ~3 h, E. coli ~1.5 min. Short half-life = fast response."]},
+ {n:"Protein metabolism", c:"--l-ket", items:[
+  "<b>Code:</b> 64 codons = 61 sense + 3 stop (UAA, UAG, UGA). Degenerate, non-overlapping, nearly universal. Poly(U) → Phe; random and repeating copolymers; triplet binding.",
+  "<b>tRNA wobble:</b> codon position 3 pairs flexibly with anticodon position 1 (inosine pairs U, C, A). 5′-IAU-3′ reads AUU, AUC, AUA = Ile.",
+  "<b>Synthetases:</b> activation (aa-AMP) then transfer; a double sieve (synthetic + editing site) keeps errors ~10⁻⁴.",
+  "<b>Ribosomes:</b> bacteria 70S = 50S + 30S (16S); eukaryotes 80S = 60S + 40S. Sites A (arrive), P (peptide), E (exit). Peptidyl transferase is rRNA.",
+  "<b>Initiation:</b> bacteria fMet-tRNA, Shine–Dalgarno pairs 16S rRNA; eukaryotes cap–eIF4E–eIF4G–PAB loop and 40S scanning.",
+  "<b>Elongation:</b> EF-Tu·GTP delivers aa-tRNA → peptide bond → EF-G·GTP translocates. <b>Termination:</b> RF1 (UAG, UAA), RF2 (UGA, UAA); eRF in eukaryotes.",
+  "<b>Energy:</b> ≥4 high-energy bonds per residue (2 for aminoacylation, 1 GTP EF-Tu, 1 GTP EF-G) ≈ 122 kJ/mol vs ~21 kJ/mol for the peptide bond. The surplus buys accuracy.",
+  "<b>Inhibitors:</b> puromycin (false aa-tRNA), tetracycline (A site), chloramphenicol (peptidyl transferase; also mitochondria → marrow toxicity), cycloheximide (80S), streptomycin (misreading), diphtheria toxin (eEF2), ricin (28S rRNA).",
+  "<b>After synthesis:</b> phosphorylation, γ-carboxylation (vitamin K, warfarin), glycosylation, farnesylation of Ras. ER signal sequence + SRP; NLS (Lys/Arg) + importins/Ran; mannose 6-phosphate → lysosome (I-cell disease). Ubiquitin E1→E2→E3 → 26S proteasome; N-end rule."]},
+ {n:"Enzymes and thermodynamics", c:"--l-tca", items:[
+  "<b>Protein structure:</b> 1° sequence; 2° α-helix, β-sheet (φ, ψ, Ramachandran); 3° fold driven by the hydrophobic effect (entropy of water); 4° subunits. Cys–Cys covalent bonds are rare.",
+  "<b>ΔG:</b> ΔG = ΔH − TΔS. ΔG &lt; 0 exergonic, &gt; 0 endergonic. ΔG = ΔG°′ + RT ln Q, ΔG°′ = −RT ln K, ΔG = 0 at equilibrium.",
+  "<b>Enzymes</b> lower activation energy by stabilising the transition state. They do not change ΔG or K, are not consumed, and are regulated.",
+  "<b>Catalysis:</b> covalent (transient enzyme–substrate bond) and acid–base (His is best, pKa ~6). Aldolase uses both.",
+  "<b>Six classes:</b> oxidoreductase, transferase, hydrolase, lyase, isomerase, ligase. Synthase (no ATP, citrate synthase) vs synthetase (ATP, glutamine synthetase).",
+  "<b>ATP:</b> high-energy because of resonance stabilisation of products, charge repulsion and entropy. Coupling: Glu + ATP → Glu-P, then + NH₃ → Gln.",
+  "<b>Kinetics:</b> v = Vmax[S]/(KM + [S]). KM = [S] at Vmax/2. Competitive: KM↑, Vmax same. Non-competitive: Vmax↓, KM same. Uncompetitive: both ↓.",
+  "<b>Regulation:</b> allostery (T/R states) and covalent modification (kinases, phosphatases, PTMs). Binding: Y = [L]/(KD + [L]); lower KD = higher affinity.",
+  "<b>Cofactors:</b> inorganic ions, coenzymes (loosely bound, often vitamin-derived), prosthetic groups (tightly bound)."]},
+ {n:"Vitamins", c:"--l-box", items:[
+  "<b>Fat-soluble (A, D, E, K):</b> A = retinal (vision), retinoic acid (gene expression), β-carotene provitamin. D = Ca/P absorption, bone. E = antioxidant for membrane PUFA. K = clotting (γ-carboxylation of Glu).",
+  "<b>B1</b> thiamine → TPP (PDH, transketolase, α-KG DH). <b>B2</b> riboflavin → FAD. <b>B3</b> niacin → NAD(P).",
+  "<b>B5</b> pantothenate → CoA. <b>B6</b> → pyridoxal phosphate (transaminases). <b>B7</b> biotin → carboxylases (CO₂ carrier). <b>B9</b> folate → THF (one-carbon). <b>B12</b> → methylmalonyl-CoA mutase.",
+  "<b>Biotin enzymes:</b> pyruvate carboxylase, acetyl-CoA carboxylase, propionyl-CoA carboxylase. Raw egg white (avidin) blocks biotin."]},
+ {n:"Lipids", c:"--l-fas", items:[
+  "<b>Roles:</b> energy, membranes, hormones and signaling, thermoregulation, fat-soluble vitamin absorption, myelin.",
+  "<b>Lipoproteins:</b> chylomicron (dietary TAG, apoB-48) &lt; VLDL (liver TAG, apoB-100) &lt; IDL &lt; LDL (cholesterol to tissues, apoB-100) &lt; HDL (reverse transport, apoA-1) by density.",
+  "<b>β-Oxidation:</b> acyl-CoA synthetase (ATP → AMP + PPi = 2 ATP) → CPT-I/carnitine → matrix. OHOT cycle. Palmitate = 7 FADH₂ + 7 NADH + 8 acetyl-CoA = 108 − 2 = <b>106 ATP</b>.",
+  "<b>Odd chains:</b> propionyl-CoA → methylmalonyl-CoA (biotin) → succinyl-CoA (B12) → glucose possible. <b>Ketone bodies:</b> liver, fasting, brain fuel.",
+  "<b>Synthesis:</b> cytosol; ACC (biotin) → malonyl-CoA; FAS; 14 NADPH (PPP, malic enzyme). ACC: citrate ↑, palmitoyl-CoA ↓, phosphorylation ↓, insulin ↑.",
+  "<b>Cholesterol:</b> HMG-CoA reductase is the control point (statins; SREBP feedback). Esterified for transport inside lipoproteins.",
+  "<b>Atherosclerosis:</b> LDL in the intima → modified → macrophage foam cells → plaque. Risk: high LDL, high blood pressure, inflammation. Familial hypercholesterolemia = LDL receptor defect.",
+  "<b>Treatments:</b> statins, ezetimibe (absorption), CETP inhibitors, bile-acid sequestrants, LDL apheresis."]},
+ {n:"Cell signaling", c:"--l-glyc", items:[
+  "<b>Four pillars:</b> specificity, amplification, desensitization, integration. Types: endocrine, paracrine, autocrine.",
+  "<b>Definitions to know:</b> ligand/receptor, effector, adaptor (domains only, e.g. Grb2), scaffold, second messenger.",
+  "<b>Domains:</b> SH2 → phosphotyrosine; SH3 → proline-rich; PH → phosphoinositides (membrane anchoring).",
+  "<b>PTMs:</b> reversible (phosphorylation, acetylation, methylation) vs stable (lipid anchors, proteolysis).",
+  "<b>Second messengers:</b> cAMP (→ PKA), Ca²⁺ (calmodulin), IP₃ (Ca²⁺ from ER), DAG (PKC). PLC cuts PIP₂ into IP₃ + DAG.",
+  "<b>GPCR:</b> 7 helices + Gαβγ. Gs ↑ cAMP, Gi ↓ cAMP, Gq → PLC. Switch-off: ligand falls, Gα GTPase, GAP/RGS, phosphatases, phosphodiesterase, arrestin.",
+  "<b>RTK:</b> ligand → dimer → trans-autophosphorylation → SH2 proteins. EGFR forms a dimer on ligand binding; the insulin receptor is a pre-formed α₂β₂ that changes shape. Insulin splits at IRS: PI3K–Akt (metabolic) and Grb2–SOS–Ras–MAPK (growth).",
+  "<b>Ras</b> is a small G protein: GTP = on. GEF (SOS) on, GAP off. G12 mutants lose GTPase and drive cancer. <b>MAPK:</b> Raf → MEK → ERK (also JNK, p38). DUSPs switch off.",
+  "<b>PI3K:</b> PIP₂ → PIP₃; PH domain recruits PDK1/Akt; PTEN reverses it.",
+  "<b>Src:</b> SH3–SH2–kinase + tail; pTyr527 binds its own SH2 (inactive). Y527F is oncogenic. <b>Abl:</b> cytoskeleton, DNA repair, cell cycle, RTK signaling; BCR–ABL causes CML.",
+  "<b>Article analysis:</b> What is the question? What is the message? Which figure shows it best? Then controls and limits."]}
+];
+const NUMBERS = [
+ ["106","net ATP from palmitate"],["10⁻⁹","DNA replication error rate"],["61 + 3","sense + stop codons"],["4","high-energy bonds per residue"],
+ ["14","NADPH to make palmitate"],["7 / 8","β-cycles / acetyl-CoA for C16"],["3.4 Å","per base pair"],["2.5 / 1.5","ATP per NADH / FADH₂"],
+ ["½ Vmax","at [S] = KM"],["−1/slope","gives KD (Scatchard)"],["80–250","A in poly(A) tail"],["−35 / −10","TTGACA / TATAAT"]
+];
+const VERBS = [
+ ["Explain","Give the mechanism and the reason, step by step."],["Calculate","Show the formula, the numbers and the unit."],
+ ["Predict","State the outcome, then the reason from the mechanism."],["Describe","Name the parts and their order."],
+ ["Interpret","Read the data, then draw the conclusion."],["Justify","Give evidence for your choice."],
+ ["Classify / Compare","Sort by a rule, then list differences on set features."]
+];
+
+/* Flashcards: topic | question | answer */
+const CARDS = `dna|Which experiments proved DNA is the genetic material?|Avery–MacLeod–McCarty (1944): DNase destroyed the transforming principle. Hershey–Chase (1952): ³²P (DNA) entered cells, ³⁵S (protein) stayed outside.
+dna|Two chemical differences between DNA and RNA?|DNA: 2′-deoxyribose and thymine. RNA: ribose (2′-OH) and uracil.
+dna|Why store the genome in DNA (two reasons)?|No 2′-OH, so it resists hydrolysis. Thymine instead of uracil means U from deaminated C is recognised as damage and removed.
+dna|Meselson–Stahl result after 2 generations in ¹⁴N?|Two equal bands: hybrid and light. Only semiconservative replication fits.
+dna|What does a DNA polymerase need to start?|A template, a primer with a free 3′-OH, dNTPs and Mg²⁺. The chain grows 5′→3′.
+dna|Fork events in order?|Helicase unwinds, primase makes an RNA primer, Pol III extends, Pol I removes the primer and fills the gap, ligase seals the nick.
+dna|Okazaki fragment size?|About 1,000–2,000 nt in bacteria and 150–200 nt in eukaryotes.
+dna|Why is the overall error rate 10⁻⁹–10⁻¹⁰?|Base selection (10⁻⁴–10⁻⁵) × proofreading (10⁻²–10⁻³) × mismatch repair (10⁻²–10⁻³).
+dna|Time to copy E. coli from one origin?|4.6×10⁶ bp ÷ (2 forks × 1,000 nt/s) ≈ 2,300 s ≈ 38 min. Human forks run at ~50 nt/s, so many origins are needed.
+dna|What is telomerase?|A ribonucleoprotein reverse transcriptase with its own RNA template. It extends the 3′ end of chromosomes and fixes the end-replication problem.
+dna|Name the four core repair systems.|NER (bulky lesions), HR/NHEJ (double-strand breaks), BER (single abnormal bases), MMR (replication mismatches).
+dna|How does mismatch repair choose the new strand?|The new strand is not yet methylated at GATC (Dam lags). MutS binds the mismatch, MutL links MutH, MutH nicks the unmethylated strand.
+dna|NER excision size?|12–13 nt in E. coli (UvrABC) and 27–29 nt in humans.
+dna|What is the SOS response?|Damage → ssDNA → activated RecA → LexA cleaves itself → SOS genes on, including error-prone Pol IV and V (translesion synthesis).
+dna|How does the Ames test work?|His⁻ Salmonella on histidine-free plates. Revertant colonies mean a mutagen. Liver extract activates pro-mutagens.
+dna|Three classes of recombination?|Homologous (long homology, RecA/RecBCD), site-specific (short sites + recombinase, λ integration, Hin), transposition (transposase).
+dna|What does V(D)J recombination do?|RAG1/RAG2 cut at signal sequences and join V, D and J segments to build antibody genes (~10⁷ combinations).
+dna|Diseases of defective repair?|NER: xeroderma pigmentosum. MMR: HNPCC. BRCA1/2: breast and ovarian cancer.
+rna|Transcription versus replication?|Selected segments, one strand, no primer, NTPs, no proofreading exonuclease (10⁻⁴–10⁻⁵), many short-lived copies.
+rna|E. coli promoter?|σ⁷⁰ reads −35 (TTGACA) and −10 (TATAAT), about 17 bp apart. Pol II has a TATA box (~−30) and Inr (+1).
+rna|Two ways E. coli stops transcription?|ρ-independent: hairpin then a run of U. ρ-dependent: ATP-driven helicase ρ binds a rut site and releases the RNA.
+rna|Which RNAs do Pol I, II and III make?|Pol I: rRNA. Pol II: mRNA. Pol III: tRNA and 5S rRNA. α-Amanitin blocks Pol II first.
+rna|Rifampicin, actinomycin D, α-amanitin?|Rifampicin: bacterial RNA polymerase. Actinomycin D: intercalates DNA, blocks elongation. α-Amanitin: Pol II.
+rna|What are the cap and tail of mRNA?|Cap: 7-methylguanosine linked 5′–5′. Tail: 80–250 A added by poly(A) polymerase after cleavage at AAUAAA.
+rna|Nucleophile in step 1 of splicing?|Group I: 3′-OH of free guanosine. Group II and spliceosomal: 2′-OH of an internal A, forming a lariat. No ATP is needed for the chemistry.
+rna|Evidence that a ribozyme is an enzyme?|10¹⁰-fold rate increase, ~100 turnovers per hour unchanged, Michaelis–Menten kinetics, competitive inhibition (L-19 IVS).
+rna|The four template-directed polymerases?|DNA pol (DNA→DNA, proofreads), RNA pol (DNA→RNA), reverse transcriptase (RNA→DNA), RNA replicase (RNA→RNA).
+rna|Why is a short mRNA half-life useful?|Fast response to change. Vertebrate t½ ≈ 3 h, E. coli ≈ 1.5 min.
+prot|Facts about the genetic code?|64 codons: 61 sense + 3 stop (UAA, UAG, UGA). AUG starts. Degenerate, non-overlapping, almost universal.
+prot|What is wobble?|Codon position 3 pairs loosely with anticodon position 1. Inosine pairs with U, C and A.
+prot|Which codons does 5′-IAU-3′ read?|AUU, AUC and AUA, all isoleucine.
+prot|How do synthetases stay accurate?|Two-step activation then transfer, plus a double sieve: a synthetic site and an editing site. Error ~10⁻⁴.
+prot|Ribosome parts?|Bacteria 70S = 50S (23S, 5S) + 30S (16S). Eukaryotes 80S = 60S + 40S. Sites A, P, E. The peptidyl transferase is rRNA.
+prot|Initiation: bacteria vs eukaryotes?|Bacteria: fMet-tRNA and Shine–Dalgarno pairing with 16S rRNA. Eukaryotes: cap–eIF4E–eIF4G–PAB loop, 40S scans to the first AUG.
+prot|Elongation steps?|EF-Tu·GTP delivers aa-tRNA to the A site, peptidyl transferase forms the bond, EF-G·GTP translocates. 2 GTP per residue.
+prot|Release factors?|RF1 reads UAG and UAA, RF2 reads UGA and UAA. Eukaryotes use eRF1 for all three.
+prot|Energy cost of one residue?|4 high-energy bonds (2 aminoacylation + 1 EF-Tu + 1 EF-G) ≈ 122 kJ/mol vs ~21 kJ/mol for the bond itself. The extra buys fidelity.
+prot|Translation inhibitors?|Puromycin (false aa-tRNA), tetracycline (A site), chloramphenicol (peptidyl transferase, also mitochondria), cycloheximide (80S), diphtheria toxin (eEF2), ricin (28S rRNA).
+prot|How does a protein reach the ER?|N-terminal signal sequence (13–36 aa) → SRP pauses translation → SRP receptor → translocon → signal peptidase cuts.
+prot|NLS and mannose 6-phosphate?|NLS: internal Lys/Arg-rich signal read by importins with Ran GTPase. Mannose 6-P tags lysosomal enzymes in the Golgi; its loss causes I-cell disease.
+prot|How are proteins degraded?|E1 (ATP) → E2 → E3 attach ubiquitin to Lys. A polyubiquitin chain sends the protein to the 26S proteasome. N-end rule sets half-life.
+prot|Examples of post-translational modification?|Phosphorylation, γ-carboxylation of Glu (vitamin K, blocked by warfarin), glycosylation, farnesylation of Ras, proteolytic activation (proinsulin).
+enz|What do enzymes change and not change?|They lower activation energy by stabilising the transition state. They do not change ΔG or K, and are not consumed.
+enz|ΔG equations?|ΔG = ΔG°′ + RT ln Q and ΔG°′ = −RT ln K. ΔG &lt; 0 exergonic. ΔG = 0 at equilibrium.
+enz|Two kinds of catalysis?|Covalent (transient enzyme–substrate bond; aldolase Schiff base) and acid–base (H⁺ transfer; His is best, pKa ~6).
+enz|Six enzyme classes?|Oxidoreductase, transferase, hydrolase, lyase, isomerase, ligase.
+enz|Synthase or synthetase?|Synthase needs no ATP (citrate synthase). Synthetase uses ATP (glutamine synthetase).
+enz|Why is ATP high-energy?|Resonance stabilisation of products, relief of charge repulsion and entropy. Used by group transfer, e.g. Glu → Glu-P → Gln.
+enz|Michaelis–Menten equation?|v = Vmax[S]/(KM + [S]). KM = [S] at Vmax/2. At [S] ≫ KM, v ≈ Vmax.
+enz|Effect of each inhibitor type?|Competitive: KM↑, Vmax same. Non-competitive: Vmax↓, KM same. Uncompetitive: both ↓.
+enz|Glycogen phosphorylase control?|AMP activates (R state, binds Pi), ATP inhibits (T state). Phosphorylation by kinase changes the allosteric control.
+enz|Cofactor types?|Inorganic ions, coenzymes (loosely bound, often vitamin-derived), prosthetic groups (tightly bound).
+enz|Why does protein folding happen?|Hydrophobic effect: water gains entropy when non-polar groups are buried. Disulfides are rare stabilisers.
+enz|Binding and KD?|Y = [L]/(KD + [L]). Y = 0.5 when [L] = KD. Lower KD = higher affinity.
+vit|Fat-soluble vitamins and jobs?|A: retinal in vision, retinoic acid for gene expression. D: Ca and P uptake, bone. E: antioxidant. K: clotting (γ-carboxylation).
+vit|B1, B2, B3?|B1 thiamine → TPP (PDH, transketolase). B2 riboflavin → FAD. B3 niacin → NAD(P).
+vit|B5, B6, B7, B9?|B5 → CoA. B6 → pyridoxal phosphate (transaminases). B7 biotin → carboxylases. B9 folate → THF (one-carbon).
+vit|Which enzymes need biotin?|Pyruvate carboxylase, acetyl-CoA carboxylase, propionyl-CoA carboxylase. Avidin in raw egg white blocks biotin.
+lip|Roles of lipids?|Energy storage, membranes, hormones and signaling, thermoregulation, fat-soluble vitamin absorption, myelin.
+lip|Lipoprotein order by density?|Chylomicron &lt; VLDL &lt; IDL &lt; LDL &lt; HDL. B-48 only in chylomicrons, B-100 in LDL, A-1 in HDL.
+lip|How does a fatty acid enter mitochondria?|Acyl-CoA synthetase (ATP → AMP + PPi) → CPT-I (carnitine) → translocase → CPT-II. Malonyl-CoA inhibits CPT-I.
+lip|β-Oxidation cycle?|Oxidation (FAD) → hydration → oxidation (NAD⁺) → thiolysis. A chain of n carbons gives n/2 − 1 cycles.
+lip|ATP from palmitate?|7 FADH₂ (10.5) + 7 NADH (17.5) + 8 acetyl-CoA (80) = 108, minus 2 for activation = 106.
+lip|Why can odd chains make glucose?|Propionyl-CoA → methylmalonyl-CoA (biotin) → succinyl-CoA (B12) → oxaloacetate. Acetyl-CoA cannot.
+lip|Ketone bodies?|Liver makes acetoacetate and β-hydroxybutyrate from excess acetyl-CoA in fasting. They fuel the brain.
+lip|Fatty-acid synthesis summary?|Cytosol. ACC makes malonyl-CoA. Acetyl-CoA + 7 malonyl-CoA + 14 NADPH → palmitate. NADPH from the PPP and malic enzyme.
+lip|Control of ACC?|Citrate activates; palmitoyl-CoA inhibits; phosphorylation (AMPK/PKA) inhibits; insulin activates.
+lip|Cholesterol synthesis route?|Acetyl-CoA → HMG-CoA → mevalonate (HMG-CoA reductase) → isoprenoids → squalene → lanosterol → cholesterol.
+lip|Roles of cholesterol?|Membrane fluidity, bile salts, steroid hormones, vitamin D, and isoprenoids for protein prenylation.
+lip|How does atherosclerosis develop?|LDL enters the intima and is modified. Macrophages take it up and become foam cells, forming plaque. Risks: high LDL, blood pressure, inflammation.
+lip|Anti-cholesterol strategies?|Statins (synthesis), ezetimibe (intestinal absorption), CETP inhibitors, bile-acid sequestrants, LDL apheresis.
+sig|Four pillars of signal transduction?|Specificity, amplification, desensitization, integration.
+sig|Define adaptor and scaffold.|Adaptor: protein with interaction domains but no enzyme activity (Grb2). Scaffold: multivalent protein that gathers a complex and allows feedback.
+sig|SH2, SH3, PH?|SH2 binds phosphotyrosine. SH3 binds proline-rich motifs. PH binds phosphoinositides at the membrane.
+sig|Second messengers?|cAMP (adenylyl cyclase → PKA), Ca²⁺ (calmodulin), IP₃ (releases Ca²⁺ from ER), DAG (activates PKC). IP₃ and DAG come from PIP₂ via PLC.
+sig|G protein types?|Gs raises cAMP, Gi lowers it, Gq activates PLC. A GPCR has 7 transmembrane helices.
+sig|Six ways to switch off a GPCR?|Ligand falls; Gα GTPase; GAP/RGS; phosphatases; phosphodiesterase degrades cAMP; arrestin and internalisation.
+sig|RTK activation?|Ligand → dimerisation → trans-autophosphorylation on Tyr → SH2 proteins dock. EGFR dimerises on ligand; insulin receptor is a pre-formed α₂β₂.
+sig|Where does insulin signaling split?|At IRS: PI3K → PIP₃ → Akt (metabolic) and Grb2–SOS–Ras–MAPK (growth).
+sig|Ras facts?|Small G protein, active with GTP. SOS (GEF) switches on, GAP switches off. Farnesylated. G12 mutants lack GTPase and cause cancer.
+sig|MAPK cascade?|Raf (MAPKKK) → MEK (MAPKK) → ERK (MAPK). Families: ERK1/2, JNK1–3, p38. DUSPs switch off.
+sig|PI3K pathway?|PIP₂ → PIP₃. PH domain recruits PDK1 and Akt. PTEN reverses it.
+sig|How is Src regulated?|Domains SH3–SH2–kinase–tail. Phospho-Tyr527 binds its own SH2: closed, inactive. Y527F is oncogenic.
+sig|Roles of Abl?|Cytoskeleton, DNA repair, cell-cycle control and RTK signaling. BCR–ABL causes CML.
+sig|Article analysis checklist?|What is the question? What is the message? Which figure shows it best? Then controls and limits.`.split("\n").map(l=>{const p=l.split("|");return {t:p[0],q:p[1],a:p.slice(2).join("|")}});
+
+/* Quiz: [topic, stem, [options], answerIndex, explanation] */
+const QUIZ = [
+ ["dna","Why must one new strand at a fork be made in short pieces?",["Pol III cannot proofread","Polymerases extend only 5′→3′ and the parental strands are antiparallel","Ligase works on one strand only","Helicase moves on one template only"],1,"Growth is only 5′→3′ and the fork opens in one direction, so one strand is made discontinuously (Okazaki fragments)."],
+ ["dna","Which repair system uses a methylation mark to choose the strand?",["Base-excision repair","Nucleotide-excision repair","Mismatch repair","Photolyase"],2,"After replication the new strand is unmethylated at GATC. MutH nicks it."],
+ ["dna","Why does DNA use thymine rather than uracil?",["Stronger A–T pairing","Cytosine deaminates to U, so any U in DNA is seen as damage","RNA polymerase cannot use T","To stabilise the backbone"],1,"Uracil DNA glycosylase can remove every U because U never belongs in DNA."],
+ ["dna","Interpretation: a mutant has 100× the mutation rate of all types and normal UV survival. Which gene?",["uvrA","mutS","ung","recA"],1,"Mismatch repair acts on every replication error. uvrA would make cells UV-sensitive."],
+ ["rna","The −10 box of an E. coli promoter has the consensus:",["TTGACA","TATAAT","AATAAA","GGCCAA"],1,"−35 is TTGACA and −10 is TATAAT. AAUAAA is the poly(A) signal."],
+ ["rna","ρ-independent termination needs:",["A CA-rich rut site","An RNA hairpin followed by U residues","A poly(A) signal","The σ factor"],1,"The hairpin disrupts the hybrid and the weak A=U pairs release the RNA."],
+ ["rna","Low-dose α-amanitin stops synthesis of:",["rRNA","mRNA","tRNA","All RNA"],1,"Pol II (mRNA) is the most sensitive; Pol III needs a high dose; Pol I is resistant."],
+ ["rna","The nucleophile of step 1 in group I intron splicing is:",["2′-OH of an internal A","3′-OH of a free guanosine","Water","ATP"],1,"Group II and spliceosomal introns use the branch-point A 2′-OH."],
+ ["prot","How many codons code for amino acids?",["20","61","64","3"],1,"64 codons: 61 sense + 3 stop."],
+ ["prot","Which factor delivers aminoacyl-tRNA to the A site?",["EF-G","EF-Tu·GTP","IF-2","RF1"],1,"EF-G translocates; EF-Tu delivers."],
+ ["prot","Long-term chloramphenicol can cause anaemia because it:",["Blocks human 80S ribosomes","Also inhibits mitochondrial bacterial-type ribosomes in marrow cells","Damages DNA","Blocks cap binding"],1,"Mitochondria descend from bacteria and carry bacterial-type ribosomes."],
+ ["prot","Lysosomal enzymes are sent to lysosomes by:",["Mannose 6-phosphate","A KDEL signal","An NLS","Farnesylation"],0,"Loss of the M6P tag causes I-cell disease."],
+ ["enz","An enzyme speeds a reaction because it:",["Makes ΔG more negative","Stabilises the transition state","Supplies energy","Shifts the equilibrium"],1,"Activation energy falls; ΔG and K are unchanged."],
+ ["enz","A non-competitive inhibitor changes:",["KM up, Vmax same","Vmax down, KM same","Both down","Neither"],1,"Competitive raises KM; uncompetitive lowers both."],
+ ["enz","K = 10 for A ⇌ B at 25 °C. ΔG°′ is:",["Positive","Zero","Negative (about −5.7 kJ/mol)","−57 kJ/mol"],2,"ΔG°′ = −RT ln K = −2.478 × 2.303 ≈ −5.7 kJ/mol."],
+ ["enz","Aldolase belongs to which class?",["Oxidoreductase","Transferase","Lyase","Ligase"],2,"It cleaves a C–C bond without hydrolysis or oxidation: a lyase."],
+ ["vit","Pyridoxal phosphate is the coenzyme for:",["Carboxylation","Transamination","Decarboxylation of pyruvate","One-carbon transfer"],1,"B6 → PLP in transaminases."],
+ ["vit","A man eats raw egg whites daily. Which reaction fails?",["Pyruvate → oxaloacetate","Succinate → fumarate","Glucose → G6P","Citrate → isocitrate"],0,"Avidin binds biotin, the cofactor of pyruvate carboxylase."],
+ ["lip","Net ATP from complete oxidation of palmitoyl-CoA's parent fatty acid (course convention):",["129","106","108","96"],1,"7×1.5 + 7×2.5 + 8×10 = 108, minus 2 for activation."],
+ ["lip","Which activates acetyl-CoA carboxylase?",["Palmitoyl-CoA","Glucagon","Citrate","AMPK"],2,"Citrate activates. Palmitoyl-CoA and phosphorylation inhibit."],
+ ["lip","Statins inhibit:",["HMG-CoA synthase","HMG-CoA reductase","Squalene synthase","ACAT"],1,"The reductase is the rate-limiting step."],
+ ["lip","Apolipoprotein found only in chylomicrons:",["A-1","B-48","B-100","E"],1,"B-100 is in LDL and A-1 in HDL."],
+ ["sig","Which pair comes from PLC cleaving PIP₂?",["cAMP and ATP","IP₃ and DAG","Ca²⁺ and cGMP","PIP₃ and Akt"],1,"IP₃ releases Ca²⁺; DAG activates PKC."],
+ ["sig","The SH2 domain binds:",["Proline-rich motifs","Phosphotyrosine","Phosphoinositides","GTP"],1,"SH3 binds proline-rich motifs and PH binds phosphoinositides."],
+ ["sig","A Ras mutant that cannot hydrolyse GTP will:",["Stay inactive","Signal constitutively through Raf–MEK–ERK","Lose its membrane anchor","Activate Gs"],1,"Ras-GTP stays on, which drives proliferation."],
+ ["sig","Insulin receptor signaling splits at which protein?",["Grb2","IRS","Src","Arrestin"],1,"IRS leads to PI3K–Akt (metabolic) and Grb2–SOS–Ras–MAPK (growth)."],
+ ["sig","Arrestin switches off a GPCR by:",["Hydrolysing cAMP","Promoting receptor internalisation","Phosphorylating Ras","Cleaving PIP₂"],1,"Phosphodiesterase breaks down cAMP; arrestin removes the receptor."],
+ ["sig","Mutation Y527F in Src causes:",["Loss of kinase activity","Constitutive activity (cannot form the closed state)","Loss of the SH3 domain","Increased degradation"],1,"Phospho-Tyr527 binding the SH2 domain keeps Src closed."]
+].map(x=>({t:x[0],q:x[1],o:x[2],a:x[3],e:x[4]}));
+
+/* Order It: steps listed in the CORRECT order */
+const ORDERS = [
+ {n:"β-Oxidation cycle", hook:"OHOT: Oxidise, Hydrate, Oxidise, Thiolyse", s:["Oxidation: FAD → FADH₂ (acyl-CoA dehydrogenase)","Hydration: add H₂O (enoyl-CoA hydratase)","Oxidation: NAD⁺ → NADH (hydroxyacyl-CoA dehydrogenase)","Thiolysis: CoA releases acetyl-CoA (thiolase)"]},
+ {n:"Fatty acid entry into mitochondria", hook:"Activate, swap to carnitine, cross, swap back", s:["Acyl-CoA synthetase makes acyl-CoA (ATP → AMP + PPi)","CPT-I exchanges CoA for carnitine","Translocase carries acylcarnitine into the matrix","CPT-II regenerates acyl-CoA","β-Oxidation begins"]},
+ {n:"Fatty-acid synthase cycle", hook:"CRDR: Condense, Reduce, Dehydrate, Reduce", s:["Condensation (CO₂ released)","Reduction (NADPH)","Dehydration","Reduction (NADPH)"]},
+ {n:"Cholesterol synthesis", hook:"All Hungry Monkeys Inspect Strange Lizards, Carefully", s:["Acetyl-CoA","HMG-CoA","Mevalonate (HMG-CoA reductase)","Isoprenoid units","Squalene","Lanosterol (cyclisation in ER)","Cholesterol"]},
+ {n:"Glycolysis", hook:"Invest 2 ATP, harvest 4", s:["Glucose → G6P (hexokinase, −ATP)","G6P → F6P","F6P → F1,6BP (PFK-1, −ATP)","F1,6BP → G3P + DHAP (aldolase)","G3P → 1,3-BPG (NADH made)","1,3-BPG → 3PG (+ATP)","3PG → 2PG","2PG → PEP","PEP → pyruvate (+ATP)"]},
+ {n:"TCA cycle", hook:"Citrate Is Krebs' Starting Substrate For Making Oxaloacetate", s:["Acetyl-CoA + oxaloacetate → citrate","Citrate → isocitrate","Isocitrate → α-ketoglutarate (NADH, CO₂)","α-Ketoglutarate → succinyl-CoA (NADH, CO₂)","Succinyl-CoA → succinate (GTP)","Succinate → fumarate (FADH₂)","Fumarate → malate","Malate → oxaloacetate (NADH)"]},
+ {n:"GPCR → cAMP → PKA", hook:"Ligand, G protein, cyclase, cAMP, kinase", s:["Epinephrine binds its receptor","Gαs swaps GDP for GTP and dissociates","Adenylyl cyclase makes cAMP","cAMP binds the regulatory subunits of PKA","PKA phosphorylates target enzymes"]},
+ {n:"GPCR → Gq → PLC", hook:"Gq leads to calcium", s:["Ligand binds the receptor","Gαq·GTP activates PLC-β","PLC cleaves PIP₂","IP₃ and DAG are released","IP₃ frees Ca²⁺ from the ER; DAG + Ca²⁺ activate PKC"]},
+ {n:"EGF → ERK", hook:"Ras, Raf, MEK, ERK", s:["EGF binds EGFR; the receptor dimerises","Trans-autophosphorylation on Tyr","Grb2 (SH2) binds phosphotyrosine","SOS (GEF) loads GTP onto Ras","Raf is activated","MEK phosphorylates ERK","ERK phosphorylates transcription factors"]},
+ {n:"Insulin receptor signaling", hook:"IRS is the fork in the road", s:["Insulin binds the α subunits","β subunits autophosphorylate","IRS proteins are phosphorylated","PI3K makes PIP₃","PDK1 and Akt are recruited","GLUT4 moves to the membrane"]},
+ {n:"Translation elongation", hook:"A = arrive, P = peptide, E = exit", s:["EF-Tu·GTP delivers aa-tRNA to the A site","GTP hydrolysed; EF-Tu leaves","Peptidyl transferase (23S rRNA) forms the peptide bond","EF-G·GTP translocates the ribosome one codon","Empty tRNA leaves from the E site"]},
+ {n:"mRNA processing (Pol II)", hook:"Cap first, tail last, then export", s:["Capping of the 5′ end","Cleavage at the poly(A) site","Poly(A) addition","Export to the cytoplasm"]},
+ {n:"Replication fork", hook:"Unwind, prime, extend, trim, seal", s:["Helicase unwinds (SSB covers single strands)","Primase makes an RNA primer","DNA Pol III extends the primer","DNA Pol I removes the primer and fills the gap","DNA ligase seals the nick"]},
+ {n:"Mismatch repair (E. coli)", hook:"Mark, find, nick, cut, refill", s:["Dam methylation lags, so the new strand is unmethylated at GATC","MutS binds the mismatch","MutL links MutS to MutH","MutH nicks the unmethylated strand at GATC","Helicase and exonucleases remove the new strand past the mismatch","Pol III and ligase refill and seal"]},
+ {n:"Ubiquitin degradation", hook:"E1, E2, E3, proteasome", s:["E1 activates ubiquitin (ATP)","Ubiquitin passes to E2","E3 attaches ubiquitin to a Lys","Repeated cycles build a polyubiquitin chain","The 26S proteasome unfolds and digests the protein"]},
+ {n:"ER targeting of a secreted protein", hook:"Signal, SRP, dock, thread, cut", s:["Translation starts on a free ribosome","The N-terminal signal sequence emerges","SRP binds and pauses elongation","SRP docks on the SRP receptor","The chain is fed into the ER lumen","Signal peptidase cleaves the signal"]}
+];
+
+/* Match sets */
+const MATCHES = [
+ {n:"Vitamin → coenzyme or role", p:[["Thiamine (B1)","TPP: decarboxylation (PDH)"],["Riboflavin (B2)","FAD: redox"],["Niacin (B3)","NAD⁺: redox"],["Pantothenate (B5)","Coenzyme A"],["Pyridoxine (B6)","PLP: transamination"],["Biotin (B7)","CO₂ carrier in carboxylation"],["Folate (B9)","THF: one-carbon units"],["Vitamin K","γ-Carboxylation of Glu (clotting)"]]},
+ {n:"Inhibitor → what it blocks", p:[["Rifampicin","Bacterial RNA polymerase"],["α-Amanitin","RNA polymerase II"],["Actinomycin D","DNA template (intercalation)"],["Tetracycline","aa-tRNA binding to the A site"],["Chloramphenicol","Peptidyl transferase (70S, mitochondria)"],["Cycloheximide","Eukaryotic 80S elongation"],["Puromycin","Premature chain release"],["Diphtheria toxin","ADP-ribosylation of eEF2"]]},
+ {n:"Enzyme → class", p:[["Lactate dehydrogenase","Oxidoreductase"],["Hexokinase","Transferase"],["Trypsin","Hydrolase"],["Aldolase","Lyase"],["Phosphoglucose isomerase","Isomerase"],["Glutamine synthetase","Ligase (needs ATP)"]]},
+ {n:"Signaling part → job", p:[["SH2 domain","Binds phosphotyrosine"],["SH3 domain","Binds proline-rich motifs"],["PH domain","Binds phosphoinositides"],["GEF (SOS)","Swaps GDP for GTP"],["GAP","Speeds GTP hydrolysis"],["Scaffold","Organises a signaling complex"],["Arrestin","Internalises the receptor"],["Phosphodiesterase","Degrades cAMP"],["DUSP / MKP","Dephosphorylates MAPK"]]},
+ {n:"Lipoprotein or drug → role", p:[["Chylomicron","Dietary TAG from the gut (apoB-48)"],["VLDL","TAG exported from the liver"],["LDL","Cholesterol to tissues (apoB-100)"],["HDL","Reverse cholesterol transport (apoA-1)"],["Statin","Blocks HMG-CoA reductase"],["Ezetimibe","Blocks intestinal cholesterol absorption"]]},
+ {n:"DNA repair or recombination → key feature", p:[["Mismatch repair","Strand mark: unmethylated GATC"],["Nucleotide-excision repair","Senses helix distortion (UvrABC)"],["Base-excision repair","A glycosylase for each base"],["Photolyase","Splits pyrimidine dimers with light"],["NHEJ","Ku joins broken ends"],["Homologous recombination","RecA/RAD51 uses a sister duplex"],["Site-specific recombination","Short sites + recombinase (λ)"]]}
+];
+
+/* Fill in the blank: sentence with ___ and accepted answers */
+const FILLS = [
+ ["The enzyme that makes the RNA primer in replication is ___.",["primase","dnag"]],
+ ["Long-chain fatty acyl groups cross the inner mitochondrial membrane attached to ___.",["carnitine"]],
+ ["The reducing coenzyme of fatty-acid synthesis is ___.",["nadph"]],
+ ["The rate-limiting enzyme of cholesterol synthesis is HMG-CoA ___.",["reductase"]],
+ ["Vitamin ___ (a B vitamin) is the precursor of thiamine pyrophosphate.",["b1","thiamine","vitamin b1"]],
+ ["The SH2 domain binds ___.",["phosphotyrosine","ptyr","phospho-tyrosine","phosphotyr"]],
+ ["The three stop codons are UAA, UAG and ___.",["uga"]],
+ ["A ρ-independent terminator is a hairpin followed by a run of ___ residues.",["u","uracil"]],
+ ["KM is the substrate concentration at which the velocity is ___ Vmax.",["half","1/2","0.5","half of","½"]],
+ ["Active Ras is bound to ___.",["gtp"]],
+ ["The net ATP yield of palmitate oxidation (course convention) is ___.",["106"]],
+ ["Gα of the type ___ stimulates adenylyl cyclase.",["gs","gαs","galphas","g alpha s","gs alpha"]],
+ ["IP₃ releases ___ from the endoplasmic reticulum.",["ca2+","calcium","ca","ca²⁺"]],
+ ["The B6-derived coenzyme of transaminases is ___.",["plp","pyridoxal phosphate","pyridoxal-phosphate"]],
+ ["Glucagon activates hormone-sensitive lipase through cAMP and protein kinase ___.",["a","pka"]],
+ ["Telomerase is a cellular ___ transcriptase.",["reverse"]],
+ ["Okazaki fragments are joined by DNA ___.",["ligase"]],
+ ["Lysosomal enzymes carry the tag ___ 6-phosphate.",["mannose"]],
+ ["The enzyme class that cleaves bonds without water or oxidation, such as aldolase, is the ___.",["lyases","lyase"]],
+ ["The adaptor protein Grb2 binds SOS through its ___ domain.",["sh3"]]
+];
+
+/* Mnemonic cards */
+const HOOKS = [
+ {h:"TCA cycle",c:"--l-tca",m:"<em>C</em>itrate <em>I</em>s <em>K</em>rebs' <em>S</em>tarting <em>S</em>ubstrate <em>F</em>or <em>M</em>aking <em>O</em>xaloacetate",p:"Citrate, isocitrate, α-ketoglutarate, succinyl-CoA, succinate, fumarate, malate, oxaloacetate. NADH at isocitrate, α-KG and malate; FADH₂ at succinate; GTP at succinyl-CoA."},
+ {h:"β-Oxidation",c:"--l-box",m:"<em>OHOT</em>: Oxidise, Hydrate, Oxidise, Thiolyse",p:"FAD, then H₂O, then NAD⁺, then CoA. A chain of n carbons: n/2 − 1 cycles, n/2 acetyl-CoA."},
+ {h:"Fatty-acid synthesis",c:"--l-fas",m:"<em>CRDR</em>: Condense, Reduce, Dehydrate, Reduce",p:"NADPH both times. Breakdown in mitochondria uses FAD and NAD⁺ with CoA. Building in the cytosol uses NADPH with an ACP arm."},
+ {h:"Cholesterol route",c:"--l-chol",m:"<em>A</em>ll <em>H</em>ungry <em>M</em>onkeys <em>I</em>nspect <em>S</em>trange <em>L</em>izards, <em>C</em>arefully",p:"Acetyl-CoA, HMG-CoA, mevalonate, isoprenoid, squalene, lanosterol, cholesterol. The statin step is HMG-CoA → mevalonate."},
+ {h:"Fed or fasting",c:"--l-gly",m:"Insulin <em>stores</em>. Glucagon <em>releases</em>.",p:"Fed: glycolysis, glycogen synthase, ACC active, FA and cholesterol synthesis. Fasting: cAMP → PKA, glycogen phosphorylase, hormone-sensitive lipase, β-oxidation, gluconeogenesis, ketones."},
+ {h:"Enzyme classes",c:"--l-tca",m:"<em>O</em>h <em>T</em>he <em>H</em>ungry <em>L</em>ions <em>I</em>gnore <em>L</em>ambs",p:"Oxidoreductase, transferase, hydrolase, lyase, isomerase, ligase (classes 1 to 6)."},
+ {h:"Inhibition",c:"--l-tca",m:"Competitive: <em>K</em>M up. Non-competitive: <em>V</em>max down.",p:"Competitive: same Vmax, higher apparent KM. Non-competitive: same KM, lower Vmax. Uncompetitive: both fall. On a Lineweaver–Burk plot competitive lines meet on the y-axis; non-competitive lines meet on the x-axis."},
+ {h:"Vitamins B to coenzyme",c:"--l-box",m:"<em>T</em>iny <em>R</em>ed <em>N</em>uts <em>P</em>ack <em>P</em>owerful <em>B</em>ursts <em>F</em>or <em>C</em>ats",p:"Thiamine→TPP, Riboflavin→FAD, Niacin→NAD, Pantothenate→CoA, Pyridoxine→PLP, Biotin→CO₂ carrier, Folate→THF, Cobalamin→mutase. Fat-soluble: <em>ADEK</em>."},
+ {h:"G proteins",c:"--l-glyc",m:"<em>Gs</em> stimulates. <em>Gi</em> inhibits. <em>Gq</em> = calcium.",p:"Gs and Gi act on adenylyl cyclase (cAMP). Gq activates PLC, giving IP₃ + DAG, Ca²⁺ and PKC."},
+ {h:"MAPK cascade",c:"--l-glyc",m:"<em>R</em>as → <em>R</em>af → <em>ME</em>K → <em>ERK</em>",p:"A three-kinase relay: MAPKKK (Raf), MAPKK (MEK), MAPK (ERK). SOS is the GEF, GAP is the off switch."},
+ {h:"Domains",c:"--l-glyc",m:"<em>SH2</em> grabs phosphoTyr. <em>SH3</em> grabs Pro. <em>PH</em> grabs PIP.",p:"Grb2 has SH2 and SH3, so it links a phosphorylated receptor to SOS."},
+ {h:"Ribosome sites",c:"--l-ket",m:"<em>A</em>rrive, <em>P</em>eptide, <em>E</em>xit",p:"New aa-tRNA enters the A site, the chain sits in the P site, empty tRNA leaves from the E site."},
+ {h:"Elongation factors",c:"--l-ket",m:"Tu <em>brings</em>, G <em>glides</em>",p:"EF-Tu·GTP brings the aa-tRNA. EF-G·GTP translocates the ribosome. Four high-energy bonds per residue in total."},
+ {h:"Proofreading",c:"--l-gly",m:"DNA pol <em>checks</em>, RNA pol <em>doesn't</em>",p:"DNA: 10⁻⁹–10⁻¹⁰ with 3′→5′ exonuclease and mismatch repair. RNA polymerase: 10⁻⁴–10⁻⁵. RNA is a disposable copy."},
+ {h:"Acetyl-CoA is one-way",c:"--l-tca",m:"Fat → glucose? <em>Never</em> from acetyl-CoA.",p:"PDH is irreversible and the TCA cycle loses two carbons as CO₂ for every two that enter. Only odd-chain propionyl-CoA and glycerol give net glucose."}
+];
+
+/* ---------- APP ---------- */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+function h(tag, attrs={}, ...kids){
+  const e = document.createElement(tag);
+  for (const k in attrs){
+    const v = attrs[k];
+    if (k==="class") e.className=v;
+    else if (k==="html") e.innerHTML=v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (k.startsWith("aria-") && typeof v==="boolean") e.setAttribute(k,String(v));
+    else if (v===true) e.setAttribute(k,"");
+    else if (v!==false && v!=null) e.setAttribute(k,v);
+  }
+  for (const c of kids.flat()) if (c!=null) e.append(c.nodeType? c : document.createTextNode(c));
+  return e;
+}
+function shuffle(a){ a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a; }
+function shuffleNot(a){ let b=shuffle(a), t=0; while(a.length>1 && b.every((x,i)=>x===a[i]) && t++<20) b=shuffle(a); return b; }
+const norm = s => String(s).toLowerCase().replace(/[\s.]+$/,"").replace(/\s+/g," ").trim();
+
+const TABS = [
+ ["map","Metro map","--l-gly"],["points","Key points","--l-tca"],["cards","Flashcards","--l-box"],["quiz","Quiz","--l-fas"],
+ ["order","Order it","--l-chol"],["match","Match","--l-ket"],["fill","Fill in","--l-glyc"],["labs","Labs","--l-ppp"],["hooks","Memory hooks","--accent"]
+];
+const BUILD = {};
+
+/* tabs + routing */
+function initTabs(){
+  const row = $("#tabrow");
+  TABS.forEach(([id,name,c])=>{
+    const a = h("a",{href:"#"+id,style:`--c:var(${c})`,"data-id":id}, h("i"), name);
+    row.append(a);
+  });
+  const ttl = {map:"Pathway metro map",points:"Important points",cards:"Flashcards",quiz:"Quiz",order:"Order the pathway",match:"Match pairs",fill:"Fill in the blank",labs:"Simulators",hooks:"Memory hooks"};
+  TABS.forEach(([id])=>{ const v=$("#v-"+id); v.setAttribute("aria-labelledby","t-"+id); v.dataset.title=ttl[id]; });
+  function go(){
+    const id = (location.hash||"#map").slice(1);
+    const cur = TABS.some(t=>t[0]===id) ? id : "map";
+    $$(".view").forEach(v=>v.classList.toggle("on", v.id==="v-"+cur));
+    $$("nav.tabs a").forEach(a=> a.dataset.id===cur ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+    const v = $("#v-"+cur);
+    if (!v.dataset.built){ BUILD[cur](v); v.dataset.built="1"; }
+    if (cur==="labs") drawMM();
+    try{ window.scrollTo({top:0}); }catch(e){}
+  }
+  addEventListener("hashchange", go); go();
+}
+function head(v, lead){
+  v.append(h("h2",{class:"title",id:"t-"+v.id.slice(2)}, v.dataset.title), h("p",{class:"lead"}, lead));
+}
+
+/* ---------- 1. METRO MAP ---------- */
+BUILD.map = v => {
+  head(v, "Each coloured line is a pathway. Tap a line or a station to see its route, enzymes, control and a memory hook. Switch the state to see which lines run after a meal and which run in fasting.");
+  let state = "both";
+  const NS = "http://www.w3.org/2000/svg";
+  const S = (t,a={},...k)=>{const e=document.createElementNS(NS,t);for(const x in a)e.setAttribute(x,a[x]);k.forEach(c=>e.append(c.nodeType?c:document.createTextNode(c)));return e;};
+  const svg = S("svg",{viewBox:"40 125 900 450",class:"metro",role:"img","aria-label":"Metabolic pathways drawn as a metro map"});
+  const gl = S("g");
+  LINES.forEach(L=>{
+    const g = S("g",{class:"lg","data-id":L.id});
+    g.append(S("path",{class:"ln",d:L.d,stroke:`var(${L.c})`,"stroke-dasharray":L.dash?"16 7":"none"}));
+    g.append(S("path",{class:"flow",d:L.d}));
+    g.addEventListener("click",()=>pick(L.id));
+    gl.append(g);
+  });
+  svg.append(gl);
+  SEGS.forEach(s=>svg.append(S("text",{class:"seg",x:s.x,y:s.y,"text-anchor":s.a||"middle"},s.t)));
+  STATIONS.forEach(st=>{
+    const g = S("g",{class:"stn",tabindex:0,role:"button","aria-label":st.t,"data-id":st.id});
+    const r = st.hub?17:(st.big?12:9);
+    g.append(S("circle",{cx:st.x,cy:st.y,r}));
+    if (st.hub) g.append(S("circle",{cx:st.x,cy:st.y,r:6,style:"fill:var(--ink);stroke:none"}));
+    g.append(S("text",{x:st.x+(st.dx||0),y:st.y+(st.dy||0),"text-anchor":st.a||"middle"},st.t));
+    g.addEventListener("click",()=>pickStn(st.id));
+    g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pickStn(st.id)}});
+    svg.append(g);
+  });
+  const panel = h("div",{class:"card panel","aria-live":"polite"});
+  const legend = h("div",{class:"legend"});
+  LINES.forEach(L=>legend.append(h("button",{type:"button",onclick:()=>pick(L.id)}, h("i",{style:`background:var(${L.c})`}), L.name)));
+  const chips = h("div",{class:"chips",role:"group","aria-label":"Metabolic state"});
+  [["both","Show all"],["fed","Fed (insulin)"],["fast","Fasting (glucagon)"]].forEach(([k,t])=>{
+    chips.append(h("button",{class:"chip",type:"button","aria-pressed":k===state,"data-k":k,onclick:()=>{state=k;apply();}},t));
+  });
+  const box = h("div",{class:"card mapbox"}, svg, legend);
+  v.append(chips, h("div",{class:"map-grid"}, box, panel));
+  function apply(){
+    $$(".chip",chips).forEach(c=>c.setAttribute("aria-pressed",c.dataset.k===state));
+    LINES.forEach(L=>{
+      const g = $(`.lg[data-id="${L.id}"]`,svg);
+      const on = state==="both" || (state==="fed"&&L.fed) || (state==="fast"&&L.fast);
+      g.classList.toggle("dim",!on);
+    });
+    if (state==="fed") note("Fed state: insulin high. Store: glycolysis, glycogen synthesis, PPP, fatty-acid and cholesterol synthesis.");
+    else if (state==="fast") note("Fasting: glucagon high. Release: glycogen breakdown, β-oxidation, gluconeogenesis, ketogenesis. TCA cycle runs in both.");
+  }
+  function note(t){ $(".stateNote",panel)?.remove(); panel.prepend(h("p",{class:"small stateNote"},t)); }
+  function show(t,html){ panel.innerHTML=""; panel.append(h("div",{html:`<span class="tag">${t}</span>`}), ...html); }
+  function pick(id){
+    $$(".lg",svg).forEach(g=>g.classList.toggle("sel",g.dataset.id===id));
+    $$(".stn",svg).forEach(g=>g.classList.remove("sel"));
+    const i = INFO[id], L = LINES.find(x=>x.id===id);
+    const row=(k,val)=>[h("dt",{},k),h("dd",{html:val})];
+    panel.innerHTML="";
+    panel.append(h("span",{class:"tag",style:`background:var(${L.c});color:#fff`},i.hor),
+      h("h3",{},i.t),
+      h("div",{class:"hook"},i.hook),
+      h("dl",{}, ...row("Where",i.loc),...row("Route",i.route),...row("Key enzymes",i.en),...row("Control",i.ctl),...row("Cofactors and numbers",i.co),...row("Exam angle",i.exam)));
+  }
+  function pickStn(id){
+    $$(".stn",svg).forEach(g=>g.classList.toggle("sel",g.dataset.id===id));
+    $$(".lg",svg).forEach(g=>g.classList.remove("sel"));
+    const i = SINFO[id];
+    panel.innerHTML="";
+    panel.append(h("span",{class:"tag"},"Station"),h("h3",{},i.t),h("p",{html:i.txt}));
+  }
+  panel.append(h("span",{class:"tag"},"How to read it"),h("h3",{},"Start at acetyl-CoA"),
+    h("p",{},"Acetyl-CoA is the hub in the middle. Lines to the left bring carbohydrate in. Lines going down are fat. Lines going up are cholesterol and ketones. The line to the right burns everything to ATP."),
+    h("p",{class:"hook"},"One-way rule: PDH is irreversible, so fat never turns back into glucose."));
+  apply();
+};
+
+/* ---------- 2. KEY POINTS ---------- */
+BUILD.points = v => {
+  head(v, "The exam facts in one place. Open a chapter, read it once, then test yourself in the other tabs.");
+  const tiles = h("div",{class:"tiles"});
+  NUMBERS.forEach(([n,t])=>tiles.append(h("div",{class:"tile"},h("b",{html:n}),h("span",{},t))));
+  v.append(h("h3",{},"Numbers to know cold"), tiles);
+  POINTS.forEach((ch,i)=>{
+    const d = h("details",{class:"ch",style:`--c:var(${ch.c})`,open:i===0});
+    d.append(h("summary",{},h("i"),ch.n), h("ul",{}, ...ch.items.map(t=>h("li",{html:t}))));
+    v.append(d);
+  });
+  v.append(h("h3",{style:"margin-top:26px"},"Command-word playbook for written answers"));
+  const pb = h("div",{class:"playbook"});
+  VERBS.forEach(([a,b])=>pb.append(h("div",{class:"card"},h("b",{},a),h("p",{class:"small",style:"margin:4px 0 0"},b))));
+  v.append(pb);
+};
+
+/* ---------- 3. FLASHCARDS ---------- */
+BUILD.cards = v => {
+  head(v, "Tap the card to flip. Mark each one Got it or Again. Cards marked Again come back at the end of the deck.");
+  let topic = "all", deck = [], i = 0, flipped = false, known = 0, total = 0;
+  const chips = h("div",{class:"chips",role:"group","aria-label":"Topic"});
+  const wrap = h("div",{class:"fc-wrap"});
+  const prog = h("div",{class:"bar"},h("i")), cnt = h("p",{class:"small"});
+  function build(){
+    const src = CARDS.filter(c=>topic==="all"||c.t===topic);
+    deck = shuffle(src); i=0; flipped=false; known=0; total=deck.length; draw();
+  }
+  function setChips(){
+    chips.innerHTML="";
+    [["all","All"],...Object.entries(TOPICS).map(([k,t])=>[k,t.n])].forEach(([k,n])=>chips.append(h("button",{class:"chip",type:"button","aria-pressed":k===topic,onclick:()=>{topic=k;setChips();build();}},n)));
+  }
+  function draw(){
+    wrap.innerHTML="";
+    if (!deck.length){
+      wrap.append(h("div",{class:"card"},h("h3",{},"Deck complete"),h("p",{},`You cleared all ${total} cards.`),h("button",{class:"btn primary",type:"button",onclick:build},"Shuffle and restart")));
+      prog.firstChild.style.width="100%"; cnt.textContent=`${total} of ${total} cleared`; return;
+    }
+    const c = deck[0];
+    const face = h("button",{class:"face",type:"button","aria-label":"Flip card",onclick:()=>{flipped=!flipped;draw();}},
+      h("span",{class:"tag"},TOPICS[c.t].n), h("span",{class:"side"},flipped?"answer":"question"),
+      flipped? h("div",{class:"a",html:c.a}) : h("div",{class:"q",html:c.q}));
+    const fl = h("div",{class:"flash"+(flipped?" back":"")},face);
+    wrap.append(fl, h("div",{class:"row"},
+      h("button",{class:"btn",type:"button",onclick:()=>{flipped=!flipped;draw();}},flipped?"Show question":"Show answer"),
+      h("button",{class:"btn",type:"button",disabled:!flipped,onclick:()=>{const c=deck.shift();deck.push(c);flipped=false;draw();}},"Again"),
+      h("button",{class:"btn primary",type:"button",disabled:!flipped,onclick:()=>{deck.shift();known++;flipped=false;draw();}},"Got it")));
+    prog.firstChild.style.width=(known/total*100)+"%";
+    cnt.textContent=`${known} of ${total} cleared · ${deck.length} left`;
+  }
+  v.append(chips, prog, cnt, wrap);
+  setChips(); build();
+};
+
+/* ---------- 4. QUIZ ---------- */
+BUILD.quiz = v => {
+  head(v, "Ten random questions per round. Pick a topic or mix them all. Read the explanation even when you are right.");
+  let topic="all", qs=[], n=0, score=0, miss={};
+  const chips = h("div",{class:"chips"}); const area = h("div",{class:"card"});
+  function setChips(){
+    chips.innerHTML="";
+    [["all","Mixed"],...Object.entries(TOPICS).map(([k,t])=>[k,t.n])].forEach(([k,nm])=>chips.append(h("button",{class:"chip",type:"button","aria-pressed":k===topic,onclick:()=>{topic=k;setChips();start();}},nm)));
+  }
+  function start(){
+    const src = QUIZ.filter(q=>topic==="all"||q.t===topic);
+    qs = shuffle(src).slice(0,10).map(q=>{const idx=shuffle(q.o.map((_,k)=>k));return {...q,o:idx.map(k=>q.o[k]),a:idx.indexOf(q.a)}});
+    n=0; score=0; miss={}; ask();
+  }
+  function ask(){
+    area.innerHTML="";
+    if (n>=qs.length){
+      const weak = Object.keys(miss).map(k=>TOPICS[k].n).join(", ");
+      area.append(h("h3",{},`Score: ${score} / ${qs.length}`),
+        h("p",{}, weak? `Review: ${weak}.` : "Clean sweep. Try a different topic or the flashcards."),
+        h("button",{class:"btn primary",type:"button",onclick:start},"New round"));
+      return;
+    }
+    const q = qs[n];
+    const exp = h("div");
+    const opts = h("div",{class:"opts"});
+    q.o.forEach((t,k)=>{
+      const b = h("button",{class:"opt",type:"button",onclick:()=>{
+        $$(".opt",opts).forEach((x,j)=>{x.disabled=true; if(j===q.a)x.classList.add("right");});
+        if (k===q.a) score++; else {b.classList.add("wrong"); miss[q.t]=1;}
+        exp.append(h("div",{class:"expl"},h("b",{},k===q.a?"Correct. ":"Not quite. "),q.e),
+          h("p",{},h("button",{class:"btn primary",type:"button",onclick:()=>{n++;ask();}},n+1<qs.length?"Next question":"See score")));
+      }}, h("b",{},"ABCD"[k]), h("span",{},t));
+      opts.append(b);
+    });
+    area.append(h("div",{class:"row"},h("span",{class:"tag"},TOPICS[q.t].n),h("span",{class:"small"},`Question ${n+1} of ${qs.length}`)),
+      h("div",{class:"q-stem"},q.q), opts, exp);
+  }
+  v.append(chips, area); setChips(); start();
+};
+
+/* ---------- 5. ORDER IT ---------- */
+BUILD.order = v => {
+  head(v, "Tap the steps in the order they happen. Tap a placed step to take it back. Hint shows the memory hook.");
+  let cur=0, pool=[], placed=[];
+  const sel = h("select",{class:"numin",style:"width:auto;max-width:100%","aria-label":"Pathway"});
+  ORDERS.forEach((o,k)=>sel.append(h("option",{value:k},o.n)));
+  sel.addEventListener("change",()=>{cur=+sel.value;reset();});
+  const poolEl=h("div",{class:"pool"}), placedEl=h("div",{class:"placed"}), msg=h("p",{class:"msg","aria-live":"polite"});
+  const hint = h("button",{class:"btn",type:"button",onclick:()=>{msg.textContent="Hook: "+ORDERS[cur].hook;}},"Hint");
+  function reset(){ pool=shuffleNot(ORDERS[cur].s); placed=[]; msg.textContent=""; draw(); }
+  function draw(){
+    poolEl.innerHTML=""; placedEl.innerHTML="";
+    pool.forEach(s=>poolEl.append(h("button",{class:"step",type:"button",onclick:()=>{pool.splice(pool.indexOf(s),1);placed.push(s);draw();}},s)));
+    placed.forEach(s=>placedEl.append(h("button",{class:"step",type:"button",onclick:()=>{placed.splice(placed.indexOf(s),1);pool.push(s);msg.textContent="";draw();}},s)));
+    if(!placed.length) placedEl.append(h("span",{class:"small"},"Your order appears here"));
+    chk.disabled = pool.length>0;
+  }
+  const chk = h("button",{class:"btn primary",type:"button",onclick:()=>{
+    const ans=ORDERS[cur].s; let ok=0;
+    $$(".step",placedEl).forEach((b,k)=>{const good=placed[k]===ans[k]; b.classList.add(good?"ok":"no"); if(good)ok++;});
+    msg.textContent = ok===ans.length ? "Perfect order. Hook: "+ORDERS[cur].hook : `${ok} of ${ans.length} in the right place. Tap a step to move it, then check again.`;
+  }},"Check order");
+  const nxt = h("button",{class:"btn",type:"button",onclick:()=>{cur=(cur+1)%ORDERS.length;sel.value=cur;reset();}},"Next pathway");
+  v.append(h("div",{class:"row",style:"margin-bottom:12px"},sel,hint,nxt),
+    h("p",{class:"small"},"Steps to place"), poolEl, h("p",{class:"small",style:"margin-top:14px"},"Your order"), placedEl,
+    h("div",{class:"row",style:"margin-top:12px"},chk,h("button",{class:"btn",type:"button",onclick:reset},"Reshuffle")), msg);
+  reset();
+};
+
+/* ---------- 6. MATCH ---------- */
+BUILD.match = v => {
+  head(v, "Tap an item on the left, then its partner on the right.");
+  let cur=0, left=[], right=[], pickL=null, done=0, tries=0;
+  const sel = h("select",{class:"numin",style:"width:auto;max-width:100%","aria-label":"Set"});
+  MATCHES.forEach((m,k)=>sel.append(h("option",{value:k},m.n)));
+  sel.addEventListener("change",()=>{cur=+sel.value;reset();});
+  const area=h("div",{class:"match"}), msg=h("p",{class:"msg","aria-live":"polite"});
+  function reset(){
+    const p=MATCHES[cur].p; left=shuffle(p.map((x,k)=>k)); right=shuffle(p.map((x,k)=>k)); pickL=null; done=0; tries=0; msg.textContent=""; draw();
+  }
+  function draw(){
+    const p=MATCHES[cur].p; area.innerHTML="";
+    const cl=h("div",{class:"col"}), cr=h("div",{class:"col"});
+    left.forEach(k=>cl.append(h("button",{class:"mbtn","data-k":k,type:"button",onclick:e=>{
+      if(e.currentTarget.classList.contains("done"))return;
+      pickL=k; $$(".mbtn",cl).forEach(b=>b.classList.toggle("sel",+b.dataset.k===k&&!b.classList.contains("done")));
+    }},p[k][0])));
+    right.forEach(k=>cr.append(h("button",{class:"mbtn","data-k":k,type:"button",onclick:e=>{
+      const b=e.currentTarget; if(b.classList.contains("done")||pickL==null)return;
+      tries++;
+      if(pickL===k){
+        b.classList.add("done"); const lb=$(`.mbtn[data-k="${k}"]`,cl); lb.classList.remove("sel"); lb.classList.add("done"); done++; pickL=null;
+        if(done===p.length) msg.textContent=`All matched in ${tries} tries${tries===p.length?" (perfect)":""}.`;
+      } else { b.classList.remove("bad"); void b.offsetWidth; b.classList.add("bad"); msg.textContent="Not a pair. Try again."; }
+    }},p[k][1])));
+    area.append(cl,cr);
+  }
+  v.append(h("div",{class:"row",style:"margin-bottom:12px"},sel,h("button",{class:"btn",type:"button",onclick:reset},"Reshuffle")), area, msg);
+  reset();
+};
+
+/* ---------- 7. FILL ---------- */
+BUILD.fill = v => {
+  head(v, "Type the missing word. Check all at once. Spelling counts, capitals do not.");
+  let set=[]; const list=h("div",{class:"fills"}), msg=h("p",{class:"msg","aria-live":"polite"});
+  function newSet(){
+    set=shuffle(FILLS).slice(0,10); msg.textContent=""; list.innerHTML="";
+    set.forEach(([s,ans])=>{
+      const parts=s.split("___"); const inp=h("input",{type:"text",autocomplete:"off",spellcheck:"false","aria-label":"Answer"});
+      const fb=h("div",{class:"fb"});
+      const box=h("div",{class:"fill"},h("p",{},parts[0],inp,parts[1]||""),fb);
+      box._chk=()=>{
+        if(!inp.value.trim()){return null;}
+        const ok=ans.map(norm).includes(norm(inp.value));
+        box.classList.toggle("ok",ok); box.classList.toggle("no",!ok);
+        fb.textContent= ok? "Correct." : "Answer: "+ans[0];
+        return ok;
+      };
+      inp.addEventListener("keydown",e=>{if(e.key==="Enter")box._chk();});
+      list.append(box);
+    });
+  }
+  const check=h("button",{class:"btn primary",type:"button",onclick:()=>{
+    let ok=0,blank=0; $$(".fill",list).forEach(b=>{const r=b._chk(); if(r)ok++; if(r===null)blank++;});
+    msg.textContent=`${ok} of ${set.length} correct${blank?` · ${blank} left blank`:""}.`;
+  }},"Check all");
+  v.append(list, h("div",{class:"row",style:"margin-top:14px"},check,h("button",{class:"btn",type:"button",onclick:newSet},"New set")), msg);
+  newSet();
+};
+
+/* ---------- 8. LABS ---------- */
+let drawMM = ()=>{};
+BUILD.labs = v => {
+  head(v, "Move the sliders and watch the numbers. These three calculations come up again and again in the exam.");
+  const wrap = h("div",{class:"labs"}); v.append(wrap);
+  const slider=(lab,min,max,step,val,fmt,on)=>{
+    const out=h("output",{},fmt(val)); const inp=h("input",{type:"range",min,max,step,value:val,"aria-label":lab});
+    inp.addEventListener("input",()=>{out.textContent=fmt(+inp.value);on(+inp.value);});
+    return {row:h("div",{class:"ctl"},h("label",{},lab),inp,out),get:()=>+inp.value};
+  };
+
+  /* Michaelis–Menten */
+  (function(){
+    const st={Vmax:100,Km:20,I:0,Ki:10,type:"none"};
+    const cv=h("canvas",{width:640,height:380,role:"img","aria-label":"Michaelis–Menten curve"});
+    const read=h("div");
+    const typeSel=h("select",{class:"numin",style:"width:auto","aria-label":"Inhibitor type"});
+    [["none","No inhibitor"],["comp","Competitive"],["nonc","Non-competitive"],["unc","Uncompetitive"]].forEach(([k,t])=>typeSel.append(h("option",{value:k},t)));
+    typeSel.addEventListener("change",()=>{st.type=typeSel.value;drawMM();});
+    const f=x=>x.toFixed(1);
+    const s1=slider("Vmax",20,200,5,100,x=>x,x=>{st.Vmax=x;drawMM();});
+    const s2=slider("KM (µM)",1,100,1,20,x=>x,x=>{st.Km=x;drawMM();});
+    const s3=slider("[I] (µM)",0,50,1,0,x=>x,x=>{st.I=x;drawMM();});
+    const s4=slider("Ki (µM)",1,50,1,10,x=>x,x=>{st.Ki=x;drawMM();});
+    function app(){ const a=1+(st.type==="none"?0:st.I/st.Ki);
+      if(st.type==="comp")return {V:st.Vmax,K:st.Km*a};
+      if(st.type==="nonc")return {V:st.Vmax/a,K:st.Km};
+      if(st.type==="unc")return {V:st.Vmax/a,K:st.Km/a};
+      return {V:st.Vmax,K:st.Km}; }
+    drawMM=function(){
+      if(!cv.isConnected||!cv.offsetParent)return;
+      const cs=getComputedStyle(document.documentElement), g=n=>cs.getPropertyValue(n).trim();
+      const c=cv.getContext("2d"),W=cv.width,H=cv.height,L=54,B=44,T=16,R=14;
+      c.clearRect(0,0,W,H); c.fillStyle=g("--panel"); c.fillRect(0,0,W,H);
+      const xmax=200, ymax=220;
+      const X=s=>L+(W-L-R)*s/xmax, Y=v=>H-B-(H-B-T)*v/ymax;
+      c.strokeStyle=g("--rule"); c.lineWidth=1; c.fillStyle=g("--muted"); c.font="13px IBM Plex Mono, monospace";
+      for(let s=0;s<=xmax;s+=50){c.beginPath();c.moveTo(X(s),T);c.lineTo(X(s),H-B);c.stroke();c.fillText(s,X(s)-8,H-B+18);}
+      for(let y=0;y<=ymax;y+=50){c.beginPath();c.moveTo(L,Y(y));c.lineTo(W-R,Y(y));c.stroke();c.fillText(y,L-34,Y(y)+4);}
+      c.fillText("[S] (µM)",W/2-30,H-8); c.save(); c.translate(14,H/2+20); c.rotate(-Math.PI/2); c.fillText("v",0,0); c.restore();
+      const curve=(V,K,col,dash)=>{c.beginPath();c.setLineDash(dash||[]);c.strokeStyle=col;c.lineWidth=3;
+        for(let s=0;s<=xmax;s+=2){const y=V*s/(K+s); s?c.lineTo(X(s),Y(y)):c.moveTo(X(s),Y(y));} c.stroke();c.setLineDash([]);};
+      curve(st.Vmax,st.Km,g("--muted"),[6,5]);
+      const a=app(); curve(a.V,a.K,g("--accent"));
+      c.strokeStyle=g("--ink"); c.lineWidth=1; c.setLineDash([3,4]);
+      c.beginPath();c.moveTo(L,Y(a.V/2));c.lineTo(X(a.K),Y(a.V/2));c.lineTo(X(a.K),H-B);c.stroke();c.setLineDash([]);
+      c.fillStyle=g("--ink"); c.fillText("Vmax/2",L+6,Y(a.V/2)-6);
+      read.innerHTML=""; read.append(h("table",{class:"t"},
+        h("tr",{},h("td",{},"Apparent Vmax"),h("td",{},f(a.V))),
+        h("tr",{},h("td",{},"Apparent KM"),h("td",{},f(a.K)+" µM")),
+        h("tr",{},h("td",{},"v at [S] = 20 µM"),h("td",{},f(a.V*20/(a.K+20))))),
+        h("p",{class:"small"},{none:"Dashed grey = no inhibitor.",comp:"Competitive: KM rises, Vmax unchanged. High [S] outcompetes the inhibitor.",nonc:"Non-competitive: Vmax falls, KM unchanged.",unc:"Uncompetitive: Vmax and KM both fall by the same factor."}[st.type]+" Dashed grey line = uninhibited enzyme."));
+    };
+    wrap.append(h("div",{class:"card lab"},h("h3",{},"Michaelis–Menten with inhibitors"),h("p",{class:"small"},"v = Vmax[S] / (KM + [S]). Choose an inhibitor and raise [I]."),
+      h("div",{class:"labcols"},h("div",{},h("div",{class:"ctl",style:"grid-template-columns:130px 1fr"},h("label",{},"Inhibitor"),typeSel),s1.row,s2.row,s3.row,s4.row,read),cv)));
+  })();
+
+  /* Fatty acid ATP */
+  (function(){
+    const out=h("div"); let n=16,d=0;
+    const sN=slider("Carbons (even)",4,24,2,16,x=>x,x=>{n=x;calc();});
+    const sD=slider("Double bonds",0,6,1,0,x=>x,x=>{d=x;calc();});
+    function calc(){
+      const cyc=n/2-1, ac=n/2, fad=cyc, nad=cyc;
+      const atp=fad*1.5+nad*2.5+ac*10-2-1.5*d;
+      out.innerHTML="";
+      out.append(h("div",{class:"big"},atp.toFixed(1)+" ATP"),
+        h("table",{class:"t"},h("tr",{},h("td",{},"β-oxidation cycles (n/2 − 1)"),h("td",{},cyc)),
+          h("tr",{},h("td",{},"Acetyl-CoA formed (n/2)"),h("td",{},ac)),
+          h("tr",{},h("td",{},"FADH₂ × 1.5"),h("td",{},(fad*1.5).toFixed(1))),
+          h("tr",{},h("td",{},"NADH × 2.5"),h("td",{},(nad*2.5).toFixed(1))),
+          h("tr",{},h("td",{},"Acetyl-CoA × 10 (TCA)"),h("td",{},ac*10)),
+          h("tr",{},h("td",{},"Activation (ATP → AMP)"),h("td",{},"−2")),
+          d?h("tr",{},h("td",{},"Each double bond skips one FAD step"),h("td",{},(-1.5*d).toFixed(1))):null),
+        h("p",{class:"small"},"Check: C16:0 gives 106. The slider assumes each double bond removes one FADH₂ step (a simplification; odd-position bonds also need an isomerase)."));
+    }
+    wrap.append(h("div",{class:"card lab"},h("h3",{},"Fatty-acid ATP calculator"),h("p",{class:"small"},"Course convention: 2.5 ATP per NADH, 1.5 per FADH₂, 10 per acetyl-CoA."),
+      h("div",{class:"labcols"},h("div",{},sN.row,sD.row),out)));
+    calc();
+  })();
+
+  /* ΔG */
+  (function(){
+    const out=h("div"); let g0=-10,lq=0,T=37;
+    const s1=slider("ΔG°′ (kJ/mol)",-40,40,1,-10,x=>x,x=>{g0=x;calc();});
+    const s2=slider("log₁₀ Q",-4,4,.1,0,x=>x.toFixed(1),x=>{lq=x;calc();});
+    const s3=slider("T (°C)",20,45,1,37,x=>x,x=>{T=x;calc();});
+    function calc(){
+      const R=8.314e-3,TK=T+273.15, g=g0+R*TK*Math.LN10*lq, K=Math.exp(-g0/(R*TK));
+      const verdict=Math.abs(g)<0.5?"At equilibrium (ΔG ≈ 0)":g<0?"Spontaneous forward (exergonic)":"Not spontaneous forward (endergonic)";
+      out.innerHTML=""; out.append(h("div",{class:"big"},"ΔG = "+g.toFixed(1)+" kJ/mol"),h("p",{},h("b",{},verdict)),
+        h("table",{class:"t"},h("tr",{},h("td",{},"K'eq = e^(−ΔG°′/RT)"),h("td",{},K>1e4||K<1e-3?K.toExponential(2):K.toFixed(3))),
+          h("tr",{},h("td",{},"RT ln Q term"),h("td",{},(R*TK*Math.LN10*lq).toFixed(1)))),
+        h("p",{class:"small"},"ΔG = ΔG°′ + RT ln Q. A reaction with positive ΔG°′ can still run forward if the cell keeps Q low, which is how many pathway steps are pulled along."));
+    }
+    wrap.append(h("div",{class:"card lab"},h("h3",{},"Free-energy calculator"),h("p",{class:"small"},"Q is [products]/[reactants] in the cell. K = Q at equilibrium."),
+      h("div",{class:"labcols"},h("div",{},s1.row,s2.row,s3.row),out)));
+    calc();
+  })();
+};
+
+/* ---------- 9. HOOKS ---------- */
+BUILD.hooks = v => {
+  head(v, "Short phrases that carry long lists. Say each one aloud, then rebuild the pathway from it.");
+  const g=h("div",{class:"hooks"});
+  HOOKS.forEach(x=>g.append(h("div",{class:"hook-card",style:`--c:var(${x.c})`},h("h3",{},x.h),h("div",{class:"m",html:x.m}),h("p",{html:x.p}))));
+  v.append(g);
+};
+
+/* ---------- theme ---------- */
+(function(){
+  const btn=$("#themeBtn"), root=document.documentElement;
+  const dark=()=> root.dataset.theme? root.dataset.theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  btn.addEventListener("click",()=>{root.dataset.theme=dark()?"light":"dark";drawMM();});
+  matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",()=>drawMM());
+})();
+initTabs();
+
+</script>
+</body>
+</html>
